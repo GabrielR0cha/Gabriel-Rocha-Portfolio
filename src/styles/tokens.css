@@ -1,0 +1,59 @@
+/* Identidade visual — PORTFOLIO_SPEC §2 */
+:root {
+  /* Cores */
+  --bg: #0a0a08;
+  --cream: #efe7d6;
+  --accent: #c6f135;
+  --muted: #a8a291;
+  --body: #d6cfbe;
+  --panel: #1a1914;
+  --panel-2: #12110d;
+  --card: #f7f1e4;
+  --line: rgba(239, 231, 214, 0.14);
+  --line-strong: rgba(239, 231, 214, 0.2);
+
+  /* Texto sobre claro (creme/card) */
+  --ink: #0a0a08;
+  --ink-body: #3d3a31;
+  --ink-muted: #4a463c;
+  --ink-line: rgba(10, 10, 8, 0.12);
+  --placeholder: #d9d0bc;
+
+  /* Tipografia */
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --max: 1440px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --header-h: 64px;
+  --section-pad: clamp(80px, 10vw, 120px);
+
+  /* Raios */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* Movimento (usado pelos módulos de src/scripts/motion) */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.4s;
+
+  /* Camadas */
+  --z-content: 1;
+  --z-header: 50;
+  --z-menu: 60;
+  --z-cursor: 90;
+  --z-grain: 95;
+  --z-loader: 100;
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --header-h: 80px;
+  }
+}
