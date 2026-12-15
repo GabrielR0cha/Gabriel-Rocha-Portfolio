@@ -4,6 +4,8 @@
  * Frente: perfil com dados ao vivo (src/scripts/github-card.ts, cache de 6h;
  * o HTML sai com os valores reserva). Verso: stacks (src/lib/stack.ts).
  */
+import { Image } from 'astro:assets';
+import foto from '@/assets/foto.jpg';
 import { SITE } from '@/lib/site';
 import { url } from '@/lib/url';
 import { GH_FALLBACK as d, langColor, memberSince, memberYear } from '@/lib/github';
@@ -29,16 +31,7 @@ const total = d.langs.reduce((s, [, n]) => s + n, 0);
         </header>
 
         <div class="gh__profile">
-          <img
-            class="gh__avatar"
-            src={url('utils/foto.jpg')}
-            alt=""
-            width="112"
-            height="112"
-            loading="lazy"
-            decoding="async"
-            data-gh-avatar
-          />
+          <Image class="gh__avatar" src={foto} alt="" widths={[112, 224]} sizes="112px" data-gh-avatar />
           <div class="gh__who">
             <strong class="gh__name" data-gh-name>{d.name}</strong>
             <span class="gh__login">@{d.login}</span>

@@ -113,7 +113,12 @@ function apply(root: HTMLElement, c: Cached) {
   set('[data-gh-year]', memberYear(data.created));
 
   const avatar = $<HTMLImageElement>('[data-gh-avatar]');
-  if (avatar && data.avatar) avatar.src = `${data.avatar}&s=224`;
+  if (avatar && data.avatar) {
+    // O <Image /> do Astro gera srcset da foto local: sem tirar, o navegador ignoraria o novo src.
+    avatar.removeAttribute('srcset');
+    avatar.removeAttribute('sizes');
+    avatar.src = `${data.avatar}&s=224`;
+  }
 
   const total = data.langs.reduce((s, [, n]) => s + n, 0);
   const bar = $('[data-gh-bar]');

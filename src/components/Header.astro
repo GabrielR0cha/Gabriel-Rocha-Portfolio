@@ -9,8 +9,8 @@ const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
 
 <header class="site-header" data-header transition:persist="site-header">
   <div class="container site-header__bar">
-    <a class="logo" href={url('')} aria-label={`${SITE.name} — início`}>
-      G<span class="accent">.</span>R<span class="accent">.</span>
+    <a class="logo" href={url('')}>
+      G<span class="accent">.</span>R<span class="accent">.</span><span class="sr-only"> {SITE.name}, início</span>
     </a>
 
     <p class="rec mono" aria-hidden="true">

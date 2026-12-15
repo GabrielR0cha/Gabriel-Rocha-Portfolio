@@ -11,6 +11,27 @@ const LABELS = '.section-label, .alem__label';
 
 let splits: SplitText[] = [];
 let triggers: ScrollTrigger[] = [];
+let restores: Array<() => void> = [];
+
+/**
+ * Prepara um rótulo para digitar: o texto legível fica numa cópia .sr-only e
+ * as letras animadas ficam escondidas do leitor de tela (aria-label não é
+ * permitido em <p>).
+ */
+function typeTarget(el: HTMLElement): HTMLElement {
+  const original = el.innerHTML;
+  const sr = document.createElement('span');
+  sr.className = 'sr-only';
+  sr.textContent = el.textContent ?? '';
+  const visual = document.createElement('span');
+  visual.setAttribute('aria-hidden', 'true');
+  visual.innerHTML = original;
+  el.replaceChildren(sr, visual);
+  restores.push(() => {
+    el.innerHTML = original;
+  });
+  return visual;
+}
 
 export const titles: MotionModule = {
   init() {
@@ -38,7 +59,7 @@ export const titles: MotionModule = {
 
     document.querySelectorAll<HTMLElement>(LABELS).forEach((el) => {
       if (reducedMotion()) return;
-      const split = SplitText.create(el, { type: 'words,chars', charsClass: 'split-char' });
+      const split = SplitText.create(typeTarget(el), { type: 'words,chars', charsClass: 'split-char', aria: 'none' });
       splits.push(split);
       gsap.set(split.chars, { autoAlpha: 0 });
       const t = gsap.to(split.chars, {
@@ -61,7 +82,9 @@ export const titles: MotionModule = {
   destroy() {
     triggers.forEach((t) => t.kill());
     splits.forEach((s) => s.revert());
+    restores.forEach((fn) => fn());
     triggers = [];
     splits = [];
+    restores = [];
   },
 };
