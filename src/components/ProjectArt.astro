@@ -10,10 +10,11 @@ interface Props {
   class?: string;
 }
 
-const { variant = 'circulo', class: className } = Astro.props;
+// `rest` repassa o atributo de escopo do pai (ver Halftone.astro).
+const { variant = 'circulo', class: className, ...rest } = Astro.props;
 ---
 
-<div class:list={['art', `art--${variant}`, className]} aria-hidden="true">
+<div class:list={['art', `art--${variant}`, className]} aria-hidden="true" {...rest}>
   {
     variant === 'circulo' && (
       <Halftone class="art__circle" round dot={10} fill={40} mask="radial-gradient(circle at 35% 35%, #000 30%, transparent 72%)" />

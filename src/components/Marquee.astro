@@ -4,7 +4,7 @@
  * Na etapa de motion a velocidade passa a seguir a rolagem (spec §5.3).
  */
 interface Props {
-  label: string;
+  label?: string;
   items: string[];
 }
 
@@ -12,7 +12,7 @@ const { label, items } = Astro.props;
 ---
 
 <div class="marquee" data-marquee>
-  <p class="marquee__label mono container">{label}</p>
+  {label && <p class="marquee__label mono container">{label}</p>}
   <div class="marquee__viewport">
     <div class="marquee__track" data-marquee-track>
       <ul class="marquee__group">
@@ -71,6 +71,11 @@ const { label, items } = Astro.props;
     height: 14px;
     border-radius: 50%;
     background: var(--accent);
+  }
+
+  /* Com JS a velocidade segue a rolagem (src/scripts/motion/sections.ts). */
+  .marquee__track:global(.is-js) {
+    animation: none;
   }
 
   @keyframes marquee {

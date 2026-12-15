@@ -4,8 +4,13 @@ import '@fontsource/anton/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource-variable/inter/wght.css';
+import 'lenis/dist/lenis.css';
 import '@/styles/global.css';
+import '@/styles/motion.css';
 
+import antonWoff2 from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import monoWoff2 from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
 import { ClientRouter } from 'astro:transitions';
 import Header from '@/components/Header.astro';
 import { SITE } from '@/lib/site';
@@ -19,9 +24,17 @@ interface Props {
   image?: string;
   /** Tipo Open Graph. */
   type?: 'website' | 'article';
+  /** Comando mostrado na cortina ao chegar nesta página (ex.: "$ cd ~/projetos"). */
+  scene?: string;
 }
 
-const { title, description = SITE.description, image = 'utils/foto.jpg', type = 'website' } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  image = 'utils/foto.jpg',
+  type = 'website',
+  scene = title ? `$ open ${title}` : '$ cd ~',
+} = Astro.props;
 
 const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -38,8 +51,12 @@ const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image 
     <meta name="theme-color" content="#0a0a08" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="scene" content={scene} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preload" as="font" type="font/woff2" href={antonWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={monoWoff2} crossorigin />
 
     <meta property="og:type" content={type} />
     <meta property="og:locale" content="pt_BR" />
@@ -50,14 +67,37 @@ const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image 
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Esconde o que o hero anima antes da 1ª pintura (sem "pisca"); ver motion.css. -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+
     <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <Header />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
     <slot name="after-main" />
+
+    <div class="curtain" data-curtain aria-hidden="true" transition:persist="curtain">
+      <p class="curtain__slate" data-curtain-slate></p>
+      <span class="curtain__bar" data-curtain-bar></span>
+    </div>
+
+    <div class="cursor" data-cursor-root aria-hidden="true" transition:persist="cursor">
+      <div class="cursor__ring" data-cursor-ring>
+        <span class="cursor__shape"></span>
+        <span class="cursor__label" data-cursor-label></span>
+      </div>
+      <div class="cursor__dot" data-cursor-dot></div>
+    </div>
+
+    <script>
+      import '@/scripts/motion';
+    </script>
   </body>
 </html>

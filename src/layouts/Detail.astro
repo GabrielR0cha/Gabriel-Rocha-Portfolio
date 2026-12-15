@@ -2,7 +2,7 @@
 /**
  * Página de detalhe estilo blog (projetos e "Além do trabalho"), spec §3:
  * capa em tela cheia, linha de roteiro, título gigante, selo, tags/stack,
- * links, corpo em Markdown, galeria com lightbox e "Próxima cena".
+ * links, corpo em Markdown, galeria com lightbox e "próximo →".
  */
 import '@/styles/prose.css';
 import type { ImageMetadata } from 'astro';
@@ -16,10 +16,12 @@ import { isTodo } from '@/lib/content';
 type Art = 'circulo' | 'barras' | 'coluna';
 
 interface Props {
+  /** Chave única do item ("p-slug" / "a-slug"): liga card e detalhe na View Transition. */
+  vtKey: string;
   title: string;
   description: string;
-  /** Número da cena (posição na lista). */
-  scene: number;
+  /** Caminho "de arquivo" mostrado no topo (ex.: "alem/renault-transformation-day.md"). */
+  path: string;
   /** "Projeto", "Evento", "Hackathon"… */
   kind: string;
   year: number;
@@ -33,19 +35,18 @@ interface Props {
   links: Array<{ label: string; href: string }>;
   gallery: Array<{ src: ImageMetadata; alt: string }>;
   back: { href: string; label: string };
-  next?: { href: string; title: string; kind: string; cover?: ImageMetadata; art: Art };
+  next?: { href: string; vtKey: string; title: string; kind: string; cover?: ImageMetadata; art: Art };
 }
 
 const p = Astro.props;
-const sc = String(p.scene).padStart(2, '0');
 
 const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
 ---
 
-<Base title={p.title} description={p.description} image={og?.src} type="article">
+<Base title={p.title} description={p.description} image={og?.src} type="article" scene={`$ open ${p.path}`}>
   <article class="detail">
     <header class="detail__hero">
-      <div class="detail__cover">
+      <div class="detail__cover" transition:name={`cover-${p.vtKey}`}>
         {
           p.cover ? (
             <Image
@@ -63,12 +64,12 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
       </div>
 
       <div class="container detail__heading">
-        <p class="slate">
-          Sc. {sc} <span class="sep">/</span>
-          {p.kind} <span class="sep">/</span>
+        <p class="slate slate--cmd">
+          {p.path} <span class="sep">·</span>
+          {p.kind.toLowerCase()} <span class="sep">·</span>
           {p.year}
         </p>
-        <h1 class="detail__title">{p.title}</h1>
+        <h1 class="detail__title" transition:name={`title-${p.vtKey}`}>{p.title}</h1>
         {p.badge && <p class:list={['detail__badge', 'mono', { todo: isTodo(p.badge) }]}>{p.badge}</p>}
       </div>
     </header>
@@ -101,7 +102,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
       }
     </div>
 
-    <div class="detail__lead container">
+    <div class="detail__lead">
       <p>{p.description}</p>
     </div>
 
@@ -111,12 +112,12 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
 
     <Gallery items={p.gallery} title={p.title} />
 
-    <nav class="container detail__nav" aria-label="Navegação entre cenas">
-      <a class="detail__back mono" href={p.back.href}>← {p.back.label}</a>
+    <nav class="container detail__nav" aria-label="Navegação entre itens">
+      <a class="detail__back mono" href={p.back.href}>← cd .. <span class="sr-only">(voltar para {p.back.label})</span></a>
       {
         p.next && (
-          <a class="next" href={p.next.href}>
-            <span class="next__media">
+          <a class="next" href={p.next.href} data-morph data-cursor="abrir">
+            <span class="next__media" transition:name={`cover-${p.next.vtKey}`}>
               {p.next.cover ? (
                 <Image src={p.next.cover} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 40vw" />
               ) : (
@@ -124,8 +125,10 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
               )}
             </span>
             <span class="next__text">
-              <span class="next__label mono">Próxima cena →</span>
-              <span class="next__title">{p.next.title}</span>
+              <span class="next__label mono">próximo →</span>
+              <span class="next__title" transition:name={`title-${p.next.vtKey}`}>
+                {p.next.title}
+              </span>
               <span class="next__kind mono">{p.next.kind}</span>
             </span>
           </a>
@@ -169,14 +172,15 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
     object-fit: cover;
   }
 
-  /* Véu escuro para o texto ler bem sobre qualquer foto. */
+  /* Véu escuro para o texto ler bem (contraste AA) sobre qualquer foto. */
   .detail__cover::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(10, 10, 8, 0.55) 0%, rgba(10, 10, 8, 0) 28%),
-      linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 8, 0.85) 30%, rgba(10, 10, 8, 0) 70%);
+      linear-gradient(180deg, rgba(10, 10, 8, 0.6) 0%, rgba(10, 10, 8, 0) 22%),
+      linear-gradient(90deg, rgba(10, 10, 8, 0.7) 0%, rgba(10, 10, 8, 0) 70%),
+      linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 8, 0.88) 38%, rgba(10, 10, 8, 0.2) 85%);
   }
 
   .detail__heading {
@@ -247,12 +251,15 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
   }
 
   /* ---------- Texto ---------- */
+  /* Mesma coluna do corpo em Markdown (68ch na fonte do texto). */
   .detail__lead {
-    padding-top: 64px;
+    width: min(68ch, 100% - var(--gutter) * 2);
+    margin-inline: auto;
+    padding: 64px 0 0;
+    font-size: clamp(17px, 1.3vw, 19px);
   }
 
   .detail__lead p {
-    max-width: 30ch;
     font-family: var(--font-display);
     font-size: clamp(30px, 3.6vw, 52px);
     line-height: 1.05;
@@ -277,6 +284,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
   .detail__back {
     align-self: flex-start;
     font-size: 14px;
+    text-transform: none;
     transition: color var(--dur-fast);
   }
 
@@ -329,6 +337,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
 
   .next__label {
     font-size: 13px;
+    text-transform: none;
     color: var(--accent);
   }
 

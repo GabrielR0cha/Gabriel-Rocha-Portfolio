@@ -7,7 +7,7 @@ import { url } from '@/lib/url';
 
 interface Props {
   projeto: Projeto;
-  /** Número exibido como "Proj. 001". */
+  /** Número exibido como "#001". */
   number: number;
   /** Cabeçalho do card (h3 na Home, h2 numa lista sem subtítulos). */
   headingLevel?: 2 | 3;
@@ -19,8 +19,8 @@ const href = url(`projetos/${projeto.id}/`);
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
-<article class="pcard" data-cursor="ver">
-  <div class="pcard__media">
+<article class="pcard" data-cursor="abrir">
+  <div class="pcard__media" transition:name={`cover-p-${projeto.id}`}>
     {
       data.cover ? (
         <Image
@@ -34,12 +34,14 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
         <ProjectArt variant={data.art} />
       )
     }
-    <span class="pcard__num mono">Proj. {String(number).padStart(3, '0')}</span>
+    <span class="pcard__num mono">#{String(number).padStart(3, '0')}</span>
   </div>
 
   <div class="pcard__body">
     <div class="pcard__head">
-      <Heading class="pcard__title"><a class="stretched" href={href}>{data.title}</a></Heading>
+      <Heading class="pcard__title" transition:name={`title-p-${projeto.id}`}>
+        <a class="stretched" href={href} data-morph>{data.title}</a>
+      </Heading>
       <span class="pcard__year mono">{data.year}</span>
     </div>
     <p class="pcard__summary">
@@ -69,7 +71,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     transform: rotate(-1deg) translateY(-6px);
   }
 
-  .pcard:focus-within {
+  .pcard:has(:focus-visible) {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
   }
@@ -90,6 +92,17 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     height: 100%;
     object-fit: cover;
     object-position: top left;
+  }
+
+  /* Zoom leve na imagem (ou na arte) no hover. */
+  .pcard__media > :global(img),
+  .pcard__media > :global(.art) {
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .pcard:hover .pcard__media > :global(img),
+  .pcard:hover .pcard__media > :global(.art) {
+    transform: scale(1.05);
   }
 
   .pcard__num {

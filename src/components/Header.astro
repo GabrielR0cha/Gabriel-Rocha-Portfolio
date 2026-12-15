@@ -5,17 +5,16 @@ import { home, url } from '@/lib/url';
 // O header persiste entre páginas (transition:persist), então os links
 // apontam sempre para a Home com âncora — funcionam de qualquer página.
 const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
-const contato = home('#contato');
 ---
 
 <header class="site-header" data-header transition:persist="site-header">
   <div class="container site-header__bar">
-    <a class="logo" href={url('')} aria-label={`${SITE.name} — início`}>
-      G<span class="accent">.</span>R<span class="accent">.</span>
+    <a class="logo" href={url('')}>
+      G<span class="accent">.</span>R<span class="accent">.</span><span class="sr-only"> {SITE.name}, início</span>
     </a>
 
     <p class="rec mono" aria-hidden="true">
-      <span class="rec__dot"></span>Rec <span class="rec__tc" data-timecode>00:00:00:00</span>
+      <span class="rec__dot"></span><span>main · Ln <span data-status-ln>1</span> · <span data-status-pct>0</span>%</span>
     </p>
 
     <nav class="nav-desktop" aria-label="Principal">
@@ -23,8 +22,6 @@ const contato = home('#contato');
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-
-    <a class="btn-proposta mono" href={contato}>Proposta (0)</a>
 
     <button
       class="menu-toggle"
@@ -38,9 +35,11 @@ const contato = home('#contato');
     </button>
   </div>
 
+  <div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
+
   <div class="menu-mobile" id="menu-mobile" data-menu inert>
     <nav class="container menu-mobile__inner" aria-label="Menu">
-      <p class="mono menu-mobile__slate" aria-hidden="true">Sc. 00 <span class="accent">/</span> Menu</p>
+      <p class="mono menu-mobile__slate" aria-hidden="true"><span class="accent">$</span> ls ~</p>
       <ol>
         {
           links.map((l, i) => (
@@ -53,7 +52,6 @@ const contato = home('#contato');
           ))
         }
       </ol>
-      <a class="btn-proposta btn-proposta--lg mono" href={contato} data-menu-link>Proposta (0)</a>
     </nav>
   </div>
 </header>
@@ -64,10 +62,18 @@ const contato = home('#contato');
     inset: 0 0 auto;
     z-index: var(--z-header);
     color: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* O desfoque fica numa camada própria: backdrop-filter no próprio header
+     faria dele o "contêiner" do menu fixo, prendendo o menu na altura do header. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: rgba(10, 10, 8, 0.78);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
   }
 
   .site-header__bar {
@@ -98,8 +104,10 @@ const contato = home('#contato');
     margin: 0;
     color: var(--muted);
     font-size: 13px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
+    text-transform: none;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .rec__dot {
@@ -107,13 +115,6 @@ const contato = home('#contato');
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    animation: rec-blink 1.2s steps(1) infinite;
-  }
-
-  @keyframes rec-blink {
-    50% {
-      opacity: 0.15;
-    }
   }
 
   .nav-desktop ul {
@@ -134,25 +135,23 @@ const contato = home('#contato');
     color: var(--accent);
   }
 
-  .btn-proposta {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--cream);
-    border-radius: var(--r-pill);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    transition:
-      background var(--dur-fast),
-      color var(--dur-fast),
-      border-color var(--dur-fast);
+  /* Barra de progresso de leitura (movida por src/scripts/motion/hud.ts) */
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 2;
+    height: 2px;
+    pointer-events: none;
   }
 
-  .btn-proposta:hover {
+  .progress__bar {
+    display: block;
+    height: 100%;
     background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
   }
 
   /* ---------- Hambúrguer ---------- */
@@ -234,6 +233,7 @@ const contato = home('#contato');
   .menu-mobile__slate {
     margin: 0;
     font-size: 13px;
+    text-transform: none;
     color: var(--muted);
   }
 
@@ -263,16 +263,9 @@ const contato = home('#contato');
     color: var(--accent);
   }
 
-  .btn-proposta--lg {
-    align-self: flex-start;
-    min-height: 52px;
-    padding: 0 24px;
-  }
-
   /* ---------- Responsivo ---------- */
   @media (max-width: 1099px) {
-    .nav-desktop,
-    .site-header__bar > .btn-proposta {
+    .nav-desktop {
       display: none;
     }
 

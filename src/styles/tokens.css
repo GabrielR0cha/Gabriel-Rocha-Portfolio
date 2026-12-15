@@ -47,8 +47,9 @@
   --z-content: 1;
   --z-header: 50;
   --z-menu: 60;
-  --z-cursor: 90;
   --z-grain: 95;
+  --z-curtain: 97;
+  --z-cursor: 98;
   --z-loader: 100;
 }
 

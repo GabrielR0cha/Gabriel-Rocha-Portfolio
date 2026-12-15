@@ -11,7 +11,7 @@ const cvHref = encodeURI(url(SITE.cv));
   <Halftone class="contato__dots" round dot={16} fill={38} mask="radial-gradient(circle, #000 15%, transparent 66%)" />
 
   <div class="container contato__inner">
-    <p class="slate">Sc. 06 <span class="sep">/</span> Ext. Curitiba <span class="sep">/</span> Dia</p>
+    <p class="slate slate--cmd"><span class="sep">$</span> contato --cidade curitiba</p>
     <h2 id="contato-title" class="contato__title">Bora trabalhar <span class="accent">juntos</span></h2>
 
     <div class="contato__grid">
@@ -34,7 +34,6 @@ const cvHref = encodeURI(url(SITE.cv));
           Baixar currículo
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
         </a>
-        <span class="contato__note">Uma página, em PDF.</span>
       </div>
     </div>
 
@@ -58,7 +57,8 @@ const cvHref = encodeURI(url(SITE.cv));
     bottom: -160px;
     width: 560px;
     height: 560px;
-    opacity: 0.7;
+    /* Mais baixo que no mockup (0.7): os links e o rodapé ficam por cima. */
+    opacity: 0.35;
   }
 
   .contato__inner {
@@ -107,11 +107,14 @@ const cvHref = encodeURI(url(SITE.cv));
 
   .contato__col a:not(.btn) {
     overflow-wrap: anywhere;
-    transition: color var(--dur-fast);
+    transition:
+      color var(--dur-fast),
+      transform 0.35s var(--ease-out);
   }
 
   .contato__col a:not(.btn):hover {
     color: var(--accent);
+    transform: translateX(6px);
   }
 
   .contato__caption {
@@ -124,11 +127,6 @@ const cvHref = encodeURI(url(SITE.cv));
     font-size: 30px;
     line-height: 1;
     text-transform: uppercase;
-  }
-
-  .contato__note {
-    font-size: 13px;
-    color: var(--muted);
   }
 
   .contato__footer {

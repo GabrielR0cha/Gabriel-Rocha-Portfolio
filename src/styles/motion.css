@@ -1,0 +1,251 @@
+/*
+ * Estilos dos efeitos globais (spec §5.1 e §5.4). O comportamento fica em
+ * src/scripts/motion/; aqui só aparência e estados.
+ */
+
+@keyframes rec-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* ---------- Entrada do hero (src/scripts/motion/sections.ts) ---------- */
+/* Escondido até o JS animar; se o JS falhar, aparece sozinho em 2,5s. */
+.js-motion .hero__title,
+.js-motion .hero__lead,
+.js-motion .hero__ctas,
+.js-motion .hero__stack {
+  visibility: hidden;
+  animation: reveal-failsafe 0s linear 2.5s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
+/* ---------- Cortina entre páginas ---------- */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  visibility: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+/* Linha verde ácido nas bordas (a que lidera depende do sentido). */
+.curtain::before,
+.curtain::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+.curtain::before {
+  left: 0;
+}
+
+.curtain::after {
+  right: 0;
+}
+
+.curtain__slate {
+  min-height: 1.4em;
+  font-family: var(--font-mono);
+  font-size: clamp(14px, 1.6vw, 18px);
+  letter-spacing: 0.02em;
+  color: var(--cream);
+}
+
+/* Barra de carregamento sob o comando. */
+.curtain__bar {
+  width: min(240px, 60vw);
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+/* ---------- Cursor customizado ---------- */
+.cursor {
+  display: none;
+}
+
+.has-cursor .cursor {
+  display: block;
+}
+
+.has-cursor,
+.has-cursor body,
+.has-cursor a,
+.has-cursor button,
+.has-cursor label,
+.has-cursor summary {
+  cursor: none;
+}
+
+.has-cursor input,
+.has-cursor textarea,
+.has-cursor select {
+  cursor: text;
+}
+
+.cursor__ring,
+.cursor__dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor.is-visible .cursor__ring,
+.cursor.is-visible .cursor__dot {
+  opacity: 1;
+}
+
+.cursor__shape {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  transition:
+    transform 0.35s var(--ease-out),
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+.cursor__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+}
+
+.cursor[data-state='link'] .cursor__shape {
+  transform: scale(1.6);
+}
+
+.cursor[data-state='label'] .cursor__shape {
+  transform: scale(2.6);
+  border-color: var(--accent);
+  background: var(--accent);
+  mix-blend-mode: normal;
+}
+
+.cursor[data-state='label'] .cursor__label {
+  opacity: 1;
+}
+
+.cursor[data-state='label'] .cursor__dot {
+  opacity: 0;
+}
+
+.cursor.is-down .cursor__shape {
+  transform: scale(0.8);
+}
+
+/* Com ímã, o "puxão" substitui o levantar do hover. */
+.has-magnetic .btn:hover {
+  transform: none;
+}
+
+/* ---------- Títulos divididos (SplitText) ---------- */
+/* Folga no recorte para não cortar acentos das maiúsculas (Ó, É, Õ, Ç). */
+.split-word-mask {
+  padding: 0.14em 0.02em 0.06em;
+  margin: -0.14em -0.02em -0.06em;
+}
+
+.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: currentColor;
+  animation: rec-blink 0.5s steps(1) infinite;
+}
+
+/* ---------- View Transitions (spec §5.4) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Corte: a cortina esconde a troca; a raiz troca sem animação. */
+  html[data-nav='cut']::view-transition-old(root),
+  html[data-nav='cut']::view-transition-new(root) {
+    animation: none;
+  }
+
+  /* Card → detalhe: a página cruza rápido enquanto capa e título viajam. */
+  html[data-nav='morph']::view-transition-old(root) {
+    animation: vt-fade-out 0.3s var(--ease-out) both;
+  }
+
+  html[data-nav='morph']::view-transition-new(root) {
+    animation: vt-fade-in 0.45s var(--ease-out) 0.1s both;
+  }
+
+  html[data-nav='morph']::view-transition-group(*) {
+    animation-duration: 0.75s;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  html[data-nav='morph']::view-transition-old(*),
+  html[data-nav='morph']::view-transition-new(*) {
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

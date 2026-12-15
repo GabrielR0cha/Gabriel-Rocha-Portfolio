@@ -30,7 +30,6 @@ const slogans = [
     />
 
     <div class="hero__content">
-      <p class="slate">Sc. 01 <span class="sep">/</span> Int. sala de servidores <span class="sep">/</span> Noite</p>
       <h1 class="hero__title">Transformo dados em <span class="accent">boas decisões</span></h1>
       <div class="hero__row">
         <p class="hero__lead">
@@ -46,7 +45,7 @@ const slogans = [
     </div>
   </div>
 
-  <Marquee label="Role. Os dados só pioram." items={slogans} />
+  <Marquee items={slogans} />
 </section>
 
 <style>
@@ -94,7 +93,8 @@ const slogans = [
     font-family: var(--font-display);
     font-weight: 400;
     font-size: clamp(56px, 11.5vw, 176px);
-    line-height: 0.9;
+    /* 0.9 no mockup; mais folga para o til de "DECISÕES" não tocar a linha de cima. */
+    line-height: 1;
     letter-spacing: -0.005em;
     text-transform: uppercase;
   }

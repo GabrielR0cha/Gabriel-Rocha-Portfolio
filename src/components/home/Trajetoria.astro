@@ -2,16 +2,22 @@
 import { getTrajetoria } from '@/lib/content';
 
 const rolos = await getTrajetoria();
+
+/** Hash curto "de commit" (7 hex), fixo por rolo: FNV-1a de data + empresa + cargo. */
+function shortHash(s: string): string {
+  let h = 0x811c9dc5;
+  for (const ch of s) h = Math.imul(h ^ ch.codePointAt(0)!, 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, '0').slice(0, 7);
+}
 ---
 
 <section id="trajetoria" class="section trajetoria" data-scene="03" aria-labelledby="trajetoria-title">
   <div class="container">
     <div class="trajetoria__head">
       <div class="trajetoria__titles">
-        <p class="section-label">02 / Trajetória</p>
+        <p class="section-label">02 // trajetória</p>
         <h2 id="trajetoria-title" class="section-title">Trajetória</h2>
       </div>
-      <p class="trajetoria__count mono">Som desligado · {rolos.length} {rolos.length === 1 ? 'rolo' : 'rolos'}</p>
     </div>
 
     <ol class="reels">
@@ -19,7 +25,7 @@ const rolos = await getTrajetoria();
         rolos.map(({ data: r }) => (
           <li class="reel">
             <span class="reel__rec mono">
-              REC <time>{r.rec}</time>
+              <span class="reel__hash">{shortHash(`${r.rec}${r.empresa}${r.cargo}`)}</span> · <time>{r.rec}</time>
             </span>
             <div class="reel__who">
               <h3 class="reel__company">{r.empresa}</h3>
@@ -49,12 +55,6 @@ const rolos = await getTrajetoria();
     gap: 16px;
   }
 
-  .trajetoria__count {
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-
   .reels {
     margin: 48px 0 0;
     padding: 0;
@@ -82,8 +82,17 @@ const rolos = await getTrajetoria();
   .reel__rec {
     font-size: 14px;
     letter-spacing: 0.02em;
+    text-transform: none;
     color: var(--muted);
     transition: color 0.25s;
+  }
+
+  .reel__hash {
+    color: var(--accent);
+  }
+
+  .reel:hover .reel__hash {
+    color: var(--ink);
   }
 
   .reel__who {

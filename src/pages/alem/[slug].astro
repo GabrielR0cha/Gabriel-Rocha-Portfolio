@@ -8,17 +8,16 @@ export async function getStaticPaths() {
   const all = await getAlem();
   return all.map((item, i) => ({
     params: { slug: item.id },
-    props: { item, index: i, next: all[(i + 1) % all.length] },
+    props: { item, next: all[(i + 1) % all.length] },
   }));
 }
 
 interface Props {
   item: Alem;
-  index: number;
   next: Alem;
 }
 
-const { item, index, next } = Astro.props;
+const { item, next } = Astro.props;
 const { data } = item;
 const { Content } = await render(item);
 
@@ -29,9 +28,10 @@ const linkLabel = data.type === 'artigo' ? 'Ler o artigo' : 'Saiba mais';
 ---
 
 <Detail
+  vtKey={`a-${item.id}`}
   title={data.title}
   description={data.summary}
-  scene={index + 1}
+  path={`alem/${item.id}.md`}
   kind={ALEM_TYPE_LABEL[data.type]}
   year={data.date.getUTCFullYear()}
   cover={data.cover}
@@ -48,6 +48,7 @@ const linkLabel = data.type === 'artigo' ? 'Ler o artigo' : 'Saiba mais';
     ? undefined
     : {
         href: url(`alem/${next.id}/`),
+        vtKey: `a-${next.id}`,
         title: next.data.title,
         kind: `${ALEM_TYPE_LABEL[next.data.type]} · ${next.data.date.getUTCFullYear()}`,
         cover: next.data.cover,
