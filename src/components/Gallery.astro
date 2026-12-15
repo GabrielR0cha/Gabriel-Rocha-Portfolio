@@ -1,0 +1,243 @@
+---
+/**
+ * Galeria com lightbox (teclado: ← → Esc; toque: deslizar).
+ * As miniaturas são <Image />; a versão grande é gerada com getImage().
+ */
+import type { ImageMetadata } from 'astro';
+import { getImage, Image } from 'astro:assets';
+
+interface Props {
+  items: Array<{ src: ImageMetadata; alt: string }>;
+  title: string;
+}
+
+const { items, title } = Astro.props;
+const fotos = await Promise.all(
+  items.map(async (it) => ({
+    ...it,
+    big: await getImage({ src: it.src, width: Math.min(it.src.width, 1800), format: 'webp' }),
+  })),
+);
+---
+
+{
+  fotos.length > 0 && (
+    <section class="gallery container" aria-labelledby="galeria-title" data-gallery>
+      <div class="gallery__head">
+        <h2 id="galeria-title" class="gallery__title">
+          Bastidores
+        </h2>
+        <span class="mono gallery__count">
+          {fotos.length} {fotos.length === 1 ? 'foto' : 'fotos'}
+        </span>
+      </div>
+
+      <ul class="gallery__grid">
+        {fotos.map((f, i) => (
+          <li>
+            <button
+              type="button"
+              class="gallery__thumb"
+              data-lightbox-index={i}
+              data-full={f.big.src}
+              data-alt={f.alt}
+              aria-label={`Ampliar foto ${i + 1} de ${fotos.length}${f.alt ? `: ${f.alt}` : ''}`}
+            >
+              <Image src={f.src} alt="" widths={[360, 560, 800]} sizes="(max-width: 760px) 50vw, 33vw" />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <dialog class="lightbox" aria-label={`Galeria: ${title}`} data-lightbox>
+        <figure class="lightbox__figure">
+          <img class="lightbox__img" alt="" data-lightbox-img />
+          <figcaption class="lightbox__caption">
+            <span data-lightbox-alt />
+            <span class="mono" data-lightbox-counter />
+          </figcaption>
+        </figure>
+        <button type="button" class="lightbox__btn lightbox__close" data-lightbox-close aria-label="Fechar galeria">
+          ✕
+        </button>
+        <button type="button" class="lightbox__btn lightbox__prev" data-lightbox-prev aria-label="Foto anterior">
+          ←
+        </button>
+        <button type="button" class="lightbox__btn lightbox__next" data-lightbox-next aria-label="Próxima foto">
+          →
+        </button>
+      </dialog>
+    </section>
+  )
+}
+
+<script>
+  import { initLightboxes } from '@/scripts/lightbox';
+  document.addEventListener('astro:page-load', initLightboxes);
+</script>
+
+<style>
+  .gallery {
+    padding-block: 72px;
+  }
+
+  .gallery__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .gallery__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gallery__count {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gallery__thumb {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--panel);
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery__thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .gallery__thumb:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 10, 8, 0.96);
+    color: var(--cream);
+    touch-action: pan-y;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(10, 10, 8, 0.8);
+  }
+
+  .lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    padding: 64px var(--gutter) 24px;
+  }
+
+  .lightbox__img {
+    max-width: 100%;
+    max-height: calc(100dvh - 160px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: var(--r-sm);
+  }
+
+  .lightbox__caption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    max-width: 68ch;
+    font-size: 14px;
+    text-align: center;
+    color: var(--body);
+  }
+
+  .lightbox__caption .mono {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .lightbox__btn {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: rgba(10, 10, 8, 0.6);
+    color: var(--cream);
+    font-size: 20px;
+    transition:
+      background var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .lightbox__btn:hover {
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .lightbox__close {
+    top: 16px;
+    right: var(--gutter);
+  }
+
+  .lightbox__prev,
+  .lightbox__next {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__prev {
+    left: var(--gutter);
+  }
+
+  .lightbox__next {
+    right: var(--gutter);
+  }
+
+  @media (max-width: 760px) {
+    .gallery__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lightbox__prev,
+    .lightbox__next {
+      top: auto;
+      bottom: 16px;
+      transform: none;
+    }
+  }
+</style>

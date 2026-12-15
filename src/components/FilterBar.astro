@@ -1,0 +1,87 @@
+---
+/**
+ * Filtro das listas (/projetos, /alem). Sem JS, tudo aparece; com JS os botões
+ * escondem os itens cujo `data-filter-tags` não contém o valor escolhido.
+ */
+interface Props {
+  /** id da lista filtrada (atributo data-filter-list no contêiner). */
+  target: string;
+  label: string;
+  options: string[];
+  total: number;
+}
+
+const { target, label, options, total } = Astro.props;
+const rolos = (n: number) => `${n} ${n === 1 ? 'rolo' : 'rolos'}`;
+---
+
+<div class="filter" data-filter={target}>
+  <div class="filter__group" role="group" aria-label={label}>
+    <button type="button" class="filter__chip" aria-pressed="true" data-filter-value="">Todos</button>
+    {
+      options.map((o) => (
+        <button type="button" class="filter__chip" aria-pressed="false" data-filter-value={o}>
+          {o}
+        </button>
+      ))
+    }
+  </div>
+  <p class="filter__count mono" aria-live="polite" data-filter-count data-singular="rolo" data-plural="rolos">
+    {rolos(total)}
+  </p>
+</div>
+
+<script>
+  import { initFilters } from '@/scripts/filter';
+  document.addEventListener('astro:page-load', initFilters);
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding-block: 20px;
+    border-block: 1px solid var(--line-strong);
+  }
+
+  .filter__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter__chip {
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--cream);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition:
+      background var(--dur-fast),
+      color var(--dur-fast),
+      border-color var(--dur-fast);
+  }
+
+  .filter__chip:hover {
+    border-color: var(--cream);
+  }
+
+  .filter__chip[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .filter__count {
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>

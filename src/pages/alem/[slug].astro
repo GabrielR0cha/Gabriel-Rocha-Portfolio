@@ -1,0 +1,58 @@
+---
+import { render } from 'astro:content';
+import Detail from '@/layouts/Detail.astro';
+import { ALEM_TYPE_LABEL, getAlem, type Alem } from '@/lib/content';
+import { url } from '@/lib/url';
+
+export async function getStaticPaths() {
+  const all = await getAlem();
+  return all.map((item, i) => ({
+    params: { slug: item.id },
+    props: { item, index: i, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  item: Alem;
+  index: number;
+  next: Alem;
+}
+
+const { item, index, next } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+
+const dataLonga = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+  data.date,
+);
+const linkLabel = data.type === 'artigo' ? 'Ler o artigo' : 'Saiba mais';
+---
+
+<Detail
+  title={data.title}
+  description={data.summary}
+  scene={index + 1}
+  kind={ALEM_TYPE_LABEL[data.type]}
+  year={data.date.getUTCFullYear()}
+  cover={data.cover}
+  coverAlt={data.coverAlt}
+  art={data.art}
+  badge={data.achievement}
+  chipsLabel="Tags"
+  chips={data.tags}
+  facts={[{ label: 'Data', value: dataLonga }]}
+  links={data.link ? [{ label: linkLabel, href: data.link }] : []}
+  gallery={data.gallery}
+  back={{ href: url('alem/'), label: 'Além do trabalho' }}
+  next={next.id === item.id
+    ? undefined
+    : {
+        href: url(`alem/${next.id}/`),
+        title: next.data.title,
+        kind: `${ALEM_TYPE_LABEL[next.data.type]} · ${next.data.date.getUTCFullYear()}`,
+        cover: next.data.cover,
+        art: next.data.art,
+      }}
+>
+  <Content />
+</Detail>
