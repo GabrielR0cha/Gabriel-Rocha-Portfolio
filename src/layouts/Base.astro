@@ -4,7 +4,9 @@ import '@fontsource/anton/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@fontsource-variable/inter/wght.css';
+import 'lenis/dist/lenis.css';
 import '@/styles/global.css';
+import '@/styles/motion.css';
 
 import { ClientRouter } from 'astro:transitions';
 import Header from '@/components/Header.astro';
@@ -19,9 +21,17 @@ interface Props {
   image?: string;
   /** Tipo Open Graph. */
   type?: 'website' | 'article';
+  /** Slate mostrado na cortina ao chegar nesta página (ex.: "Sc. 04 — Projetos"). */
+  scene?: string;
 }
 
-const { title, description = SITE.description, image = 'utils/foto.jpg', type = 'website' } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  image = 'utils/foto.jpg',
+  type = 'website',
+  scene = title ? `Cena — ${title}` : 'Sc. 01 — Início',
+} = Astro.props;
 
 const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -38,6 +48,7 @@ const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image 
     <meta name="theme-color" content="#0a0a08" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="scene" content={scene} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
 
@@ -54,10 +65,27 @@ const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image 
   </head>
   <body>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <Header />
     <main id="conteudo" tabindex="-1">
       <slot />
     </main>
     <slot name="after-main" />
+
+    <div class="curtain" data-curtain aria-hidden="true" transition:persist="curtain">
+      <p class="curtain__slate" data-curtain-slate></p>
+    </div>
+
+    <div class="cursor" data-cursor-root aria-hidden="true" transition:persist="cursor">
+      <div class="cursor__ring" data-cursor-ring>
+        <span class="cursor__shape"></span>
+        <span class="cursor__label" data-cursor-label></span>
+      </div>
+      <div class="cursor__dot" data-cursor-dot></div>
+    </div>
+
+    <script>
+      import '@/scripts/motion';
+    </script>
   </body>
 </html>

@@ -38,6 +38,8 @@ const contato = home('#contato');
     </button>
   </div>
 
+  <div class="progress" aria-hidden="true"><span class="progress__bar" data-progress></span></div>
+
   <div class="menu-mobile" id="menu-mobile" data-menu inert>
     <nav class="container menu-mobile__inner" aria-label="Menu">
       <p class="mono menu-mobile__slate" aria-hidden="true">Sc. 00 <span class="accent">/</span> Menu</p>
@@ -161,6 +163,25 @@ const contato = home('#contato');
     background: var(--accent);
     border-color: var(--accent);
     color: var(--ink);
+  }
+
+  /* Barra de progresso de leitura (movida por src/scripts/motion/hud.ts) */
+  .progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    z-index: 2;
+    height: 2px;
+    pointer-events: none;
+  }
+
+  .progress__bar {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
   }
 
   /* ---------- Hambúrguer ---------- */
