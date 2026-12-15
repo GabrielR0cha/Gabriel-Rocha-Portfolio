@@ -20,7 +20,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
 <article class="pcard" data-cursor="ver">
-  <div class="pcard__media">
+  <div class="pcard__media" transition:name={`cover-p-${projeto.id}`}>
     {
       data.cover ? (
         <Image
@@ -39,7 +39,9 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
 
   <div class="pcard__body">
     <div class="pcard__head">
-      <Heading class="pcard__title"><a class="stretched" href={href}>{data.title}</a></Heading>
+      <Heading class="pcard__title" transition:name={`title-p-${projeto.id}`}>
+        <a class="stretched" href={href} data-morph>{data.title}</a>
+      </Heading>
       <span class="pcard__year mono">{data.year}</span>
     </div>
     <p class="pcard__summary">

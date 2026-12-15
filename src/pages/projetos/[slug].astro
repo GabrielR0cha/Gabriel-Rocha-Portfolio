@@ -33,6 +33,7 @@ const links = [
 ---
 
 <Detail
+  vtKey={`p-${projeto.id}`}
   title={data.title}
   description={data.summary}
   scene={index + 1}
@@ -49,7 +50,7 @@ const links = [
   back={{ href: url('projetos/'), label: 'Todos os projetos' }}
   next={next.id === projeto.id
     ? undefined
-    : { href: url(`projetos/${next.id}/`), title: next.data.title, kind: `Projeto · ${next.data.year}`, cover: next.data.cover, art: next.data.art }}
+    : { href: url(`projetos/${next.id}/`), vtKey: `p-${next.id}`, title: next.data.title, kind: `Projeto · ${next.data.year}`, cover: next.data.cover, art: next.data.art }}
 >
   <Content />
 </Detail>

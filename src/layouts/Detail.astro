@@ -16,6 +16,8 @@ import { isTodo } from '@/lib/content';
 type Art = 'circulo' | 'barras' | 'coluna';
 
 interface Props {
+  /** Chave única do item ("p-slug" / "a-slug"): liga card e detalhe na View Transition. */
+  vtKey: string;
   title: string;
   description: string;
   /** Número da cena (posição na lista). */
@@ -33,7 +35,7 @@ interface Props {
   links: Array<{ label: string; href: string }>;
   gallery: Array<{ src: ImageMetadata; alt: string }>;
   back: { href: string; label: string };
-  next?: { href: string; title: string; kind: string; cover?: ImageMetadata; art: Art };
+  next?: { href: string; vtKey: string; title: string; kind: string; cover?: ImageMetadata; art: Art };
 }
 
 const p = Astro.props;
@@ -42,10 +44,10 @@ const sc = String(p.scene).padStart(2, '0');
 const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
 ---
 
-<Base title={p.title} description={p.description} image={og?.src} type="article">
+<Base title={p.title} description={p.description} image={og?.src} type="article" scene={`Sc. ${sc} — ${p.title}`}>
   <article class="detail">
     <header class="detail__hero">
-      <div class="detail__cover">
+      <div class="detail__cover" transition:name={`cover-${p.vtKey}`}>
         {
           p.cover ? (
             <Image
@@ -68,7 +70,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
           {p.kind} <span class="sep">/</span>
           {p.year}
         </p>
-        <h1 class="detail__title">{p.title}</h1>
+        <h1 class="detail__title" transition:name={`title-${p.vtKey}`}>{p.title}</h1>
         {p.badge && <p class:list={['detail__badge', 'mono', { todo: isTodo(p.badge) }]}>{p.badge}</p>}
       </div>
     </header>
@@ -115,8 +117,8 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
       <a class="detail__back mono" href={p.back.href}>← {p.back.label}</a>
       {
         p.next && (
-          <a class="next" href={p.next.href}>
-            <span class="next__media">
+          <a class="next" href={p.next.href} data-morph data-cursor="ver">
+            <span class="next__media" transition:name={`cover-${p.next.vtKey}`}>
               {p.next.cover ? (
                 <Image src={p.next.cover} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 40vw" />
               ) : (
@@ -125,7 +127,9 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
             </span>
             <span class="next__text">
               <span class="next__label mono">Próxima cena →</span>
-              <span class="next__title">{p.next.title}</span>
+              <span class="next__title" transition:name={`title-${p.next.vtKey}`}>
+                {p.next.title}
+              </span>
               <span class="next__kind mono">{p.next.kind}</span>
             </span>
           </a>

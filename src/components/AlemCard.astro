@@ -31,7 +31,9 @@ const cursor = data.type === 'artigo' ? 'ler' : 'ver';
     }
   </div>
 
-  <Heading class="acard__title"><a class="stretched" href={href}>{data.title}</a></Heading>
+  <Heading class="acard__title" transition:name={`title-a-${item.id}`}>
+    <a class="stretched" href={href} data-morph>{data.title}</a>
+  </Heading>
   <p class="acard__summary">{data.summary}</p>
 
   <ul class="tag-list acard__tags">
@@ -41,7 +43,7 @@ const cursor = data.type === 'artigo' ? 'ler' : 'ver';
 
   {
     photo && (
-      <div class="acard__photo">
+      <div class="acard__photo" transition:name={`cover-a-${item.id}`}>
         {data.cover ? (
           <Image src={data.cover} alt={data.coverAlt} widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 50vw" />
         ) : (
