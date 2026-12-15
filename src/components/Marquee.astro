@@ -1,0 +1,87 @@
+---
+/**
+ * Letreiro de slogans. A 2ª cópia existe só para o loop visual (aria-hidden).
+ * Na etapa de motion a velocidade passa a seguir a rolagem (spec §5.3).
+ */
+interface Props {
+  label: string;
+  items: string[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<div class="marquee" data-marquee>
+  <p class="marquee__label mono container">{label}</p>
+  <div class="marquee__viewport">
+    <div class="marquee__track" data-marquee-track>
+      <ul class="marquee__group">
+        {items.map((s) => <li>{s}<span class="marquee__dot" aria-hidden="true"></span></li>)}
+      </ul>
+      <ul class="marquee__group" aria-hidden="true">
+        {items.map((s) => <li>{s}<span class="marquee__dot"></span></li>)}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .marquee {
+    border-block: 1px solid var(--line);
+  }
+
+  .marquee__label {
+    padding-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .marquee__viewport {
+    overflow: hidden;
+    padding: 14px 0 18px;
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 36s linear infinite;
+  }
+
+  .marquee__group {
+    display: flex;
+    gap: 48px;
+    margin: 0;
+    padding: 0 48px 0 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 44px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .marquee__group li {
+    display: inline-flex;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .marquee__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+</style>

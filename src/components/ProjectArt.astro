@@ -1,0 +1,97 @@
+---
+/**
+ * Arte halftone do mockup, usada no lugar da capa quando o item não tem imagem
+ * (ex.: projetos confidenciais). Ocupa 100% do contêiner pai.
+ */
+import Halftone from '@/components/Halftone.astro';
+
+interface Props {
+  variant?: 'circulo' | 'barras' | 'coluna';
+  class?: string;
+}
+
+const { variant = 'circulo', class: className } = Astro.props;
+---
+
+<div class:list={['art', `art--${variant}`, className]} aria-hidden="true">
+  {
+    variant === 'circulo' && (
+      <Halftone class="art__circle" round dot={10} fill={40} mask="radial-gradient(circle at 35% 35%, #000 30%, transparent 72%)" />
+    )
+  }
+  {
+    variant === 'barras' && (
+      <>
+        <Halftone
+          class="art__bars"
+          color="var(--ink)"
+          dot={8}
+          fill={38}
+          mask="linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%)"
+        />
+        <span class="art__line" />
+      </>
+    )
+  }
+  {
+    variant === 'coluna' && (
+      <>
+        <Halftone class="art__column" color="var(--ink)" dot={7} fill={38} mask="linear-gradient(180deg, #000, transparent)" />
+        <span class="art__cap" />
+      </>
+    )
+  }
+</div>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    background: var(--card);
+  }
+
+  .art > :global(*) {
+    position: absolute;
+  }
+
+  .art__circle {
+    left: 50%;
+    top: 50%;
+    width: 51%;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+  }
+
+  .art__bars {
+    left: 18%;
+    top: 22%;
+    width: 64%;
+    height: 56%;
+  }
+
+  .art__line {
+    left: 18%;
+    right: 18%;
+    top: 50%;
+    height: 3px;
+    background: var(--accent);
+  }
+
+  .art__column,
+  .art__cap {
+    left: 50%;
+    width: 35%;
+    transform: translateX(-50%);
+  }
+
+  .art__column {
+    top: 18%;
+    height: 64%;
+  }
+
+  .art__cap {
+    top: 18%;
+    height: 14px;
+    background: var(--accent);
+  }
+</style>
