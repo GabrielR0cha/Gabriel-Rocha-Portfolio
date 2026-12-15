@@ -179,6 +179,12 @@ a {
   color: var(--accent);
 }
 
+/* Variante "linha de comando": em minúsculas, como no terminal. */
+.slate--cmd {
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
 /* Rótulo numerado de seção: "01 / Iniciação" */
 .section-label {
   font-family: var(--font-mono);

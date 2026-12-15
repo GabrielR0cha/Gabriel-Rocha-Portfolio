@@ -2,7 +2,7 @@
 /**
  * Página de detalhe estilo blog (projetos e "Além do trabalho"), spec §3:
  * capa em tela cheia, linha de roteiro, título gigante, selo, tags/stack,
- * links, corpo em Markdown, galeria com lightbox e "Próxima cena".
+ * links, corpo em Markdown, galeria com lightbox e "próximo →".
  */
 import '@/styles/prose.css';
 import type { ImageMetadata } from 'astro';
@@ -20,8 +20,8 @@ interface Props {
   vtKey: string;
   title: string;
   description: string;
-  /** Número da cena (posição na lista). */
-  scene: number;
+  /** Caminho "de arquivo" mostrado no topo (ex.: "alem/renault-transformation-day.md"). */
+  path: string;
   /** "Projeto", "Evento", "Hackathon"… */
   kind: string;
   year: number;
@@ -39,12 +39,11 @@ interface Props {
 }
 
 const p = Astro.props;
-const sc = String(p.scene).padStart(2, '0');
 
 const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : undefined;
 ---
 
-<Base title={p.title} description={p.description} image={og?.src} type="article" scene={`Sc. ${sc} — ${p.title}`}>
+<Base title={p.title} description={p.description} image={og?.src} type="article" scene={`$ open ${p.path}`}>
   <article class="detail">
     <header class="detail__hero">
       <div class="detail__cover" transition:name={`cover-${p.vtKey}`}>
@@ -65,9 +64,9 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
       </div>
 
       <div class="container detail__heading">
-        <p class="slate">
-          Sc. {sc} <span class="sep">/</span>
-          {p.kind} <span class="sep">/</span>
+        <p class="slate slate--cmd">
+          {p.path} <span class="sep">·</span>
+          {p.kind.toLowerCase()} <span class="sep">·</span>
           {p.year}
         </p>
         <h1 class="detail__title" transition:name={`title-${p.vtKey}`}>{p.title}</h1>
@@ -113,11 +112,11 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
 
     <Gallery items={p.gallery} title={p.title} />
 
-    <nav class="container detail__nav" aria-label="Navegação entre cenas">
-      <a class="detail__back mono" href={p.back.href}>← {p.back.label}</a>
+    <nav class="container detail__nav" aria-label="Navegação entre itens">
+      <a class="detail__back mono" href={p.back.href}>← cd .. <span class="sr-only">(voltar para {p.back.label})</span></a>
       {
         p.next && (
-          <a class="next" href={p.next.href} data-morph data-cursor="ver">
+          <a class="next" href={p.next.href} data-morph data-cursor="abrir">
             <span class="next__media" transition:name={`cover-${p.next.vtKey}`}>
               {p.next.cover ? (
                 <Image src={p.next.cover} alt="" widths={[480, 800]} sizes="(max-width: 760px) 100vw, 40vw" />
@@ -126,7 +125,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
               )}
             </span>
             <span class="next__text">
-              <span class="next__label mono">Próxima cena →</span>
+              <span class="next__label mono">próximo →</span>
               <span class="next__title" transition:name={`title-${p.next.vtKey}`}>
                 {p.next.title}
               </span>
@@ -285,6 +284,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
   .detail__back {
     align-self: flex-start;
     font-size: 14px;
+    text-transform: none;
     transition: color var(--dur-fast);
   }
 
@@ -337,6 +337,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
 
   .next__label {
     font-size: 13px;
+    text-transform: none;
     color: var(--accent);
   }
 

@@ -5,7 +5,8 @@
  *   a capa e o título do detalhe (transition:name). Voltar de um detalhe faz o
  *   caminho inverso, e o Astro devolve a rolagem até o card.
  * - "cut": demais navegações → uma cortina preta com uma linha verde ácido
- *   cobre a tela, mostra por um instante o slate da próxima cena e abre.
+ *   cobre a tela, digita o comando da próxima página ("$ cd ~/projetos")
+ *   enquanto uma barra de carregamento enche, e abre.
  * - reduced-motion: sem cortina e sem morph.
  *
  * O tipo fica em <html data-nav>, que o CSS usa para as animações do VT.
@@ -36,7 +37,8 @@ export const pageTransitions: MotionModule = {
     if (ready) return;
     const curtain = document.querySelector<HTMLElement>('[data-curtain]');
     const slate = curtain?.querySelector<HTMLElement>('[data-curtain-slate]');
-    if (!curtain || !slate) return;
+    const bar = curtain?.querySelector<HTMLElement>('[data-curtain-bar]');
+    if (!curtain || !slate || !bar) return;
     ready = true;
 
     let dir = 1;
@@ -59,16 +61,32 @@ export const pageTransitions: MotionModule = {
       const load = ev.loader;
       ev.loader = async () => {
         slate.textContent = '';
-        gsap.killTweensOf([curtain, slate]);
+        gsap.killTweensOf([curtain, slate, bar]);
+        gsap.set(slate, { autoAlpha: 1 });
         const cover = gsap
           .timeline()
           .set(curtain, { visibility: 'visible', xPercent: -101 * dir })
-          .to(curtain, { xPercent: 0, duration: 0.5, ease: 'power3.inOut' });
+          .set(bar, { scaleX: 0, autoAlpha: 1 })
+          .to(curtain, { xPercent: 0, duration: 0.5, ease: 'power3.inOut' })
+          .to(bar, { scaleX: 0.6, duration: 0.6, ease: 'power2.out' }, 0.15);
         await Promise.all([cover.then(), load()]);
-        // Slate da próxima cena (vem do <meta name="scene"> da página nova).
-        slate.textContent = ev.newDocument.querySelector('meta[name="scene"]')?.getAttribute('content') ?? '';
-        await gsap.fromTo(slate, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power2.out' }).then();
-        await wait(220);
+        // Comando da próxima página (vem do <meta name="scene"> dela), digitado.
+        const cmd = ev.newDocument.querySelector('meta[name="scene"]')?.getAttribute('content') ?? '';
+        const typed = { n: 0 };
+        await Promise.all([
+          gsap
+            .to(typed, {
+              n: cmd.length,
+              duration: Math.min(0.45, cmd.length * 0.025),
+              ease: 'none',
+              onUpdate: () => {
+                slate.textContent = cmd.slice(0, Math.round(typed.n));
+              },
+            })
+            .then(),
+          gsap.to(bar, { scaleX: 1, duration: 0.35, ease: 'power2.inOut' }).then(),
+        ]);
+        await wait(160);
       };
     });
 
@@ -78,7 +96,7 @@ export const pageTransitions: MotionModule = {
       if (kind !== 'cut') return;
       gsap
         .timeline()
-        .to(slate, { autoAlpha: 0, duration: 0.15 })
+        .to([slate, bar], { autoAlpha: 0, duration: 0.15 })
         .to(curtain, { xPercent: 101 * dir, duration: 0.55, ease: 'power3.inOut' }, 0.05)
         .set(curtain, { visibility: 'hidden' });
     });

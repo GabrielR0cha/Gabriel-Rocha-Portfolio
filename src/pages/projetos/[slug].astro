@@ -8,17 +8,16 @@ export async function getStaticPaths() {
   const all = await getProjetos();
   return all.map((projeto, i) => ({
     params: { slug: projeto.id },
-    props: { projeto, index: i, next: all[(i + 1) % all.length] },
+    props: { projeto, next: all[(i + 1) % all.length] },
   }));
 }
 
 interface Props {
   projeto: Projeto;
-  index: number;
   next: Projeto;
 }
 
-const { projeto, index, next } = Astro.props;
+const { projeto, next } = Astro.props;
 const { data } = projeto;
 const { Content } = await render(projeto);
 
@@ -36,7 +35,7 @@ const links = [
   vtKey={`p-${projeto.id}`}
   title={data.title}
   description={data.summary}
-  scene={index + 1}
+  path={`projetos/${projeto.id}.md`}
   kind="Projeto"
   year={data.year}
   cover={data.cover}

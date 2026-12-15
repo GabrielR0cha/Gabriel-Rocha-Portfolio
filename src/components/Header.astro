@@ -14,7 +14,7 @@ const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
     </a>
 
     <p class="rec mono" aria-hidden="true">
-      <span class="rec__dot"></span>Rec <span class="rec__tc" data-timecode>00:00:00:00</span>
+      <span class="rec__dot"></span><span>main · Ln <span data-status-ln>1</span> · <span data-status-pct>0</span>%</span>
     </p>
 
     <nav class="nav-desktop" aria-label="Principal">
@@ -39,7 +39,7 @@ const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
 
   <div class="menu-mobile" id="menu-mobile" data-menu inert>
     <nav class="container menu-mobile__inner" aria-label="Menu">
-      <p class="mono menu-mobile__slate" aria-hidden="true">Sc. 00 <span class="accent">/</span> Menu</p>
+      <p class="mono menu-mobile__slate" aria-hidden="true"><span class="accent">$</span> ls ~</p>
       <ol>
         {
           links.map((l, i) => (
@@ -104,8 +104,10 @@ const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
     margin: 0;
     color: var(--muted);
     font-size: 13px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
+    text-transform: none;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 
   .rec__dot {
@@ -113,13 +115,6 @@ const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
     height: 8px;
     border-radius: 50%;
     background: var(--accent);
-    animation: rec-blink 1.2s steps(1) infinite;
-  }
-
-  @keyframes rec-blink {
-    50% {
-      opacity: 0.15;
-    }
   }
 
   .nav-desktop ul {
@@ -238,6 +233,7 @@ const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
   .menu-mobile__slate {
     margin: 0;
     font-size: 13px;
+    text-transform: none;
     color: var(--muted);
   }
 

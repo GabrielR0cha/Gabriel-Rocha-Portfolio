@@ -4,13 +4,13 @@ import Halftone from '@/components/Halftone.astro';
 import { url } from '@/lib/url';
 ---
 
-<Base title="Cena cortada" description="Esta página não existe." scene="Sc. 404 — Cena cortada">
+<Base title="Página não encontrada" description="Esta página não existe." scene="$ cd ???">
   <section class="container nf">
     <Halftone class="nf__dots" round dot={14} fill={38} mask="radial-gradient(circle at 40% 40%, #000 20%, transparent 68%)" />
-    <p class="slate">Sc. 404 <span class="sep">/</span> Int. sala de edição <span class="sep">/</span> Corte</p>
-    <h1 class="nf__title">Cena <span class="accent">cortada</span></h1>
-    <p class="nf__text">Esta página ficou no chão da sala de edição. O resto do filme continua no ar.</p>
-    <a class="btn btn--accent" href={url('')}>Voltar ao início</a>
+    <p class="slate slate--cmd"><span class="sep">$</span> bash: 404</p>
+    <h1 class="nf__title">Command <span class="accent">not found</span></h1>
+    <p class="nf__text">Essa rota não existe. O resto do site continua no ar.</p>
+    <a class="btn btn--accent" href={url('')}>cd ~ <span class="sr-only">(voltar ao início)</span></a>
   </section>
 </Base>
 

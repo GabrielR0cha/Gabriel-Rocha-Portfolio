@@ -18,7 +18,7 @@ const { data } = item;
 const href = url(`alem/${item.id}/`);
 const year = data.date.getUTCFullYear();
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
-const cursor = data.type === 'artigo' ? 'ler' : 'ver';
+const cursor = data.type === 'artigo' ? 'ler' : 'abrir';
 ---
 
 <article class:list={['acard', { 'acard--featured': featured }]} data-cursor={cursor}>

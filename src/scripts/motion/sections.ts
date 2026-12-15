@@ -169,7 +169,7 @@ function trajetoria() {
   if (!reels.length) return;
   gsap.from(reels, { autoAlpha: 0, y: 28, duration: 0.7, ease: 'power3.out', stagger: 0.1, scrollTrigger: once(reels[0], 'top 85%') });
 
-  // O REC de cada rolo "digita" quando o rolo entra.
+  // A data de cada rolo (ao lado do hash) "digita" quando o rolo entra.
   reels.forEach((reel) => {
     const t = reel.querySelector<HTMLElement>('.reel__rec time');
     if (!t) return;

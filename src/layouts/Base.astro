@@ -24,7 +24,7 @@ interface Props {
   image?: string;
   /** Tipo Open Graph. */
   type?: 'website' | 'article';
-  /** Slate mostrado na cortina ao chegar nesta página (ex.: "Sc. 04 — Projetos"). */
+  /** Comando mostrado na cortina ao chegar nesta página (ex.: "$ cd ~/projetos"). */
   scene?: string;
 }
 
@@ -33,7 +33,7 @@ const {
   description = SITE.description,
   image = 'utils/foto.jpg',
   type = 'website',
-  scene = title ? `Cena — ${title}` : 'Sc. 01 — Início',
+  scene = title ? `$ open ${title}` : '$ cd ~',
 } = Astro.props;
 
 const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
@@ -85,6 +85,7 @@ const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image 
 
     <div class="curtain" data-curtain aria-hidden="true" transition:persist="curtain">
       <p class="curtain__slate" data-curtain-slate></p>
+      <span class="curtain__bar" data-curtain-bar></span>
     </div>
 
     <div class="cursor" data-cursor-root aria-hidden="true" transition:persist="cursor">

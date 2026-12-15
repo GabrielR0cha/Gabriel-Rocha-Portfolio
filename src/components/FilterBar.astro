@@ -12,7 +12,7 @@ interface Props {
 }
 
 const { target, label, options, total } = Astro.props;
-const rolos = (n: number) => `${n} ${n === 1 ? 'rolo' : 'rolos'}`;
+const itens = (n: number) => `${n} ${n === 1 ? 'item' : 'itens'}`;
 ---
 
 <div class="filter" data-filter={target}>
@@ -26,8 +26,8 @@ const rolos = (n: number) => `${n} ${n === 1 ? 'rolo' : 'rolos'}`;
       ))
     }
   </div>
-  <p class="filter__count mono" aria-live="polite" data-filter-count data-singular="rolo" data-plural="rolos">
-    {rolos(total)}
+  <p class="filter__count mono" aria-live="polite" data-filter-count data-singular="item" data-plural="itens">
+    {itens(total)}
   </p>
 </div>
 

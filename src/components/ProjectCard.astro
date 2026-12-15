@@ -7,7 +7,7 @@ import { url } from '@/lib/url';
 
 interface Props {
   projeto: Projeto;
-  /** Número exibido como "Proj. 001". */
+  /** Número exibido como "#001". */
   number: number;
   /** Cabeçalho do card (h3 na Home, h2 numa lista sem subtítulos). */
   headingLevel?: 2 | 3;
@@ -19,7 +19,7 @@ const href = url(`projetos/${projeto.id}/`);
 const Heading = `h${headingLevel}` as 'h2' | 'h3';
 ---
 
-<article class="pcard" data-cursor="ver">
+<article class="pcard" data-cursor="abrir">
   <div class="pcard__media" transition:name={`cover-p-${projeto.id}`}>
     {
       data.cover ? (
@@ -34,7 +34,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
         <ProjectArt variant={data.art} />
       )
     }
-    <span class="pcard__num mono">Proj. {String(number).padStart(3, '0')}</span>
+    <span class="pcard__num mono">#{String(number).padStart(3, '0')}</span>
   </div>
 
   <div class="pcard__body">
