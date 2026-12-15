@@ -1,0 +1,63 @@
+---
+// Fontes self-hosted (só o subconjunto latin, que cobre o português)
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource-variable/inter/wght.css';
+import '@/styles/global.css';
+
+import { ClientRouter } from 'astro:transitions';
+import Header from '@/components/Header.astro';
+import { SITE } from '@/lib/site';
+import { url } from '@/lib/url';
+
+interface Props {
+  /** Título da página (sem o sufixo do site). Vazio na Home. */
+  title?: string;
+  description?: string;
+  /** Imagem Open Graph: caminho relativo ao base, caminho absoluto ou URL. */
+  image?: string;
+  /** Tipo Open Graph. */
+  type?: 'website' | 'article';
+}
+
+const { title, description = SITE.description, image = 'utils/foto.jpg', type = 'website' } = Astro.props;
+
+const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+// Aceita URL absoluta, caminho já com o base (ex.: saída de getImage) ou caminho relativo ao base.
+const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image : url(image), Astro.site);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a08" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <Header />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="after-main" />
+  </body>
+</html>

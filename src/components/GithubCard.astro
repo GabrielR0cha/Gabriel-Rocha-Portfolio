@@ -1,0 +1,510 @@
+---
+/**
+ * Cartão de membro estilo GitHub (spec §3, Iniciação).
+ * Frente: perfil com dados ao vivo (src/scripts/github-card.ts, cache de 6h;
+ * o HTML sai com os valores reserva). Verso: stacks (src/lib/stack.ts).
+ */
+import { SITE } from '@/lib/site';
+import { url } from '@/lib/url';
+import { GH_FALLBACK as d, langColor, memberSince, memberYear } from '@/lib/github';
+import { STACK } from '@/lib/stack';
+
+const total = d.langs.reduce((s, [, n]) => s + n, 0);
+---
+
+<div class="gh" data-gh>
+  <div class="gh__tilt">
+    <div class="gh__flipper" data-gh-flipper>
+      <!-- Frente: perfil -->
+      <article class="gh__face gh__front" aria-label="Cartão de perfil do GitHub" data-gh-face="front">
+        <header class="gh__head gh__head--front">
+          <span class="gh__brand">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+            github.com/{d.login}
+          </span>
+          <button type="button" class="gh__flip gh__flip--dark" data-gh-flip>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"></path></svg>
+            Ver stacks
+          </button>
+        </header>
+
+        <div class="gh__profile">
+          <img
+            class="gh__avatar"
+            src={url('utils/foto.jpg')}
+            alt=""
+            width="112"
+            height="112"
+            loading="lazy"
+            decoding="async"
+            data-gh-avatar
+          />
+          <div class="gh__who">
+            <strong class="gh__name" data-gh-name>{d.name}</strong>
+            <span class="gh__login">@{d.login}</span>
+            <span class="gh__role">{SITE.role}</span>
+          </div>
+          <a class="gh__follow" href={SITE.github} target="_blank" rel="noopener">Seguir<span class="sr-only"> no GitHub (abre em nova aba)</span></a>
+        </div>
+
+        <ul class="gh__meta">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"></circle><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"></path></svg>
+            <span><strong data-gh-followers>{d.followers}</strong> seguidores · <strong data-gh-following>{d.following}</strong> seguindo</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            <span data-gh-location>{d.location}</span>
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M16 3v4M8 3v4M4 11h16"></path></svg>
+            <span>Membro desde <span data-gh-since>{memberSince(d.created)}</span></span>
+          </li>
+        </ul>
+
+        <dl class="gh__stats">
+          <div><dd data-gh-repos>{d.repos}</dd><dt>Repositórios</dt></div>
+          <div><dd data-gh-langcount>{d.langs.length}</dd><dt>Linguagens</dt></div>
+          <div class="gh__stat--accent"><dd data-gh-year>{memberYear(d.created)}</dd><dt>No GitHub desde</dt></div>
+        </dl>
+
+        <div class="gh__langs">
+          <span class="gh__caption">Linguagens nos repositórios</span>
+          <div class="gh__bar" data-gh-bar aria-hidden="true">
+            {d.langs.map(([l, n]) => <span style={`width:${((n / total) * 100).toFixed(1)}%;background:${langColor(l)}`}></span>)}
+          </div>
+          <ul class="gh__legend" data-gh-legend>
+            {
+              d.langs.map(([l, n]) => (
+                <li>
+                  <span class="gh__swatch" style={`background:${langColor(l)}`} aria-hidden="true"></span>
+                  {l} <span class="gh__count">{n}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+      </article>
+
+      <!-- Verso: stacks -->
+      <article class="gh__face gh__back" aria-label="Verso do cartão: stacks" data-gh-face="back" inert>
+        <header class="gh__head gh__head--back">
+          <span class="gh__brand">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"></path></svg>
+            Minhas stacks
+          </span>
+          <button type="button" class="gh__flip gh__flip--dark" data-gh-flip>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-4M4 4v4h4M4 13a8 8 0 0 0 14.9 4M20 20v-4h-4"></path></svg>
+            Voltar ao perfil
+          </button>
+        </header>
+
+        <div class="gh__stack" tabindex="0" aria-label="Lista de stacks">
+          {
+            STACK.map((g) => (
+              <section class="gh__group">
+                <h3 class="gh__group-title">
+                  <span class="gh__hash" aria-hidden="true">##</span>
+                  {g.area}
+                </h3>
+                <ul class="gh__chips">
+                  {
+                    g.items.map((i) => (
+                      <li>
+                        {i.icon ? (
+                          <img src={url(`icons/stack/${i.icon}.svg`)} alt="" width="18" height="18" loading="lazy" decoding="async" />
+                        ) : (
+                          <span class="gh__mono" aria-hidden="true">
+                            {i.mono}
+                          </span>
+                        )}
+                        {i.name}
+                      </li>
+                    ))
+                  }
+                </ul>
+              </section>
+            ))
+          }
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initGithubCards } from '@/scripts/github-card';
+  document.addEventListener('astro:page-load', initGithubCards);
+</script>
+
+<style>
+  .gh {
+    width: 100%;
+    max-width: 640px;
+    perspective: 1800px;
+  }
+
+  .gh__tilt {
+    transform: rotate(-3deg);
+  }
+
+  .gh__flipper {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.9s var(--ease-out);
+  }
+
+  .gh__flipper[data-flipped] {
+    transform: rotateY(180deg);
+  }
+
+  .gh__face {
+    display: flex;
+    flex-direction: column;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: var(--r-lg);
+    padding: clamp(20px, 3vw, 28px);
+    box-shadow: 0 40px 80px -30px rgba(198, 241, 53, 0.35);
+  }
+
+  .gh__front {
+    gap: 22px;
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  /* O verso ocupa exatamente a área da frente; as stacks rolam por dentro. */
+  .gh__back {
+    position: absolute;
+    inset: 0;
+    gap: 18px;
+    transform: rotateY(180deg);
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .gh__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  .gh__head--front {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .gh__head--back {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .gh__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(17px, 2vw, 22px);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .gh__profile {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .gh__avatar {
+    flex: none;
+    width: clamp(84px, 12vw, 112px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--placeholder);
+  }
+
+  .gh__who {
+    display: flex;
+    flex: 1 1 180px;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .gh__name {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .gh__login {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+
+  .gh__role {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .gh__follow {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1.5px solid var(--ink);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      background var(--dur-fast),
+      color var(--dur-fast);
+  }
+
+  .gh__follow:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .gh__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: var(--ink-body);
+  }
+
+  .gh__meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gh__meta strong {
+    color: var(--ink);
+  }
+
+  .gh__stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-md);
+    overflow: hidden;
+  }
+
+  .gh__stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: 14px;
+  }
+
+  .gh__stats > div + div {
+    border-left: 1.5px solid var(--ink);
+  }
+
+  .gh__stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 34px);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gh__stats dt {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .gh__stat--accent {
+    background: var(--accent);
+  }
+
+  .gh__stat--accent dt {
+    color: #2a2a20;
+  }
+
+  .gh__langs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gh__caption {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .gh__bar {
+    display: flex;
+    gap: 2px;
+    height: 10px;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .gh__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+
+  .gh__legend :global(li) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .gh__legend :global(.gh__swatch) {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .gh__legend :global(.gh__count) {
+    color: #5a5548;
+  }
+
+  .gh__flip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: none;
+    border-radius: var(--r-pill);
+    font: 600 13px var(--font-body);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  .gh__flip:hover {
+    transform: translateY(-2px);
+  }
+
+  .gh__flip--dark {
+    background: var(--ink);
+    color: var(--accent);
+  }
+
+  .gh__face :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* ---------- Verso: stacks ---------- */
+  .gh__stack {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 18px;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 6px;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(10, 10, 8, 0.3) transparent;
+  }
+
+  .gh__group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gh__group-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .gh__hash {
+    color: var(--ink);
+  }
+
+  .gh__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .gh__chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 8px;
+    border: 1px solid var(--ink-line);
+    border-radius: var(--r-pill);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .gh__chips img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .gh__mono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 3px;
+    border-radius: 4px;
+    background: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  @media (max-width: 520px) {
+    .gh__tilt {
+      transform: rotate(-1.5deg);
+    }
+
+    .gh__stats > div {
+      padding: 12px 10px;
+    }
+
+    .gh__stats dt {
+      font-size: 11px;
+    }
+  }
+</style>

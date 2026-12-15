@@ -1,0 +1,34 @@
+---
+/** Retícula halftone decorativa em CSS puro (radial-gradient + mask-image). */
+interface Props {
+  class?: string;
+  /** Cor dos pontos (qualquer valor CSS, ex.: var(--accent)). */
+  color?: string;
+  /** Distância entre pontos, em px. */
+  dot?: number;
+  /** Tamanho do ponto, em % da célula. */
+  fill?: number;
+  /** mask-image que desenha o degradê da retícula. */
+  mask?: string;
+  round?: boolean;
+}
+
+const { class: className, color = 'var(--accent)', dot = 12, fill = 38, mask, round = false } = Astro.props;
+const style = `--ht-color:${color};--ht-dot:${dot}px;--ht-fill:${fill}%;${mask ? `--ht-mask:${mask};` : ''}`;
+---
+
+<div aria-hidden="true" class:list={['halftone', className, { 'halftone--round': round }]} style={style}></div>
+
+<style>
+  .halftone {
+    pointer-events: none;
+    background-image: radial-gradient(circle, var(--ht-color) var(--ht-fill), transparent calc(var(--ht-fill) + 2%));
+    background-size: var(--ht-dot) var(--ht-dot);
+    -webkit-mask-image: var(--ht-mask, none);
+    mask-image: var(--ht-mask, none);
+  }
+
+  .halftone--round {
+    border-radius: 50%;
+  }
+</style>

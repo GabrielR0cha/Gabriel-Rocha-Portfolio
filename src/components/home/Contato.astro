@@ -1,0 +1,161 @@
+---
+import Halftone from '@/components/Halftone.astro';
+import { NAV, SITE } from '@/lib/site';
+import { url } from '@/lib/url';
+
+const portfolio = NAV.filter((n) => n.id !== 'contato');
+const cvHref = encodeURI(url(SITE.cv));
+---
+
+<section id="contato" class="contato" data-scene="06" aria-labelledby="contato-title">
+  <Halftone class="contato__dots" round dot={16} fill={38} mask="radial-gradient(circle, #000 15%, transparent 66%)" />
+
+  <div class="container contato__inner">
+    <p class="slate">Sc. 06 <span class="sep">/</span> Ext. Curitiba <span class="sep">/</span> Dia</p>
+    <h2 id="contato-title" class="contato__title">Bora trabalhar <span class="accent">juntos</span></h2>
+
+    <div class="contato__grid">
+      <nav class="contato__col contato__col--nav" aria-label="Seções do portfólio">
+        <span class="contato__caption mono">Portfólio</span>
+        {portfolio.map((n) => <a href={`#${n.id}`}>{n.label}</a>)}
+        <a href={SITE.github} target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+
+      <div class="contato__col contato__col--links">
+        <span class="contato__caption mono">Contato</span>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener">{SITE.linkedinLabel} ↗</a>
+        <a href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp · {SITE.whatsappLabel} ↗</a>
+      </div>
+
+      <div class="contato__col contato__cv">
+        <p class="contato__cv-title">O roteiro completo</p>
+        <a class="btn btn--accent" href={cvHref} download="Gabriel Rocha - Currículo.pdf">
+          Baixar currículo
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+        </a>
+        <span class="contato__note">Uma página, em PDF.</span>
+      </div>
+    </div>
+
+    <footer class="contato__footer mono">
+      <span>© 2026 {SITE.fullName}</span>
+      <span>Nenhum dado foi maltratado na produção deste site</span>
+    </footer>
+  </div>
+</section>
+
+<style>
+  .contato {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+  }
+
+  .contato__dots {
+    position: absolute;
+    left: -120px;
+    bottom: -160px;
+    width: 560px;
+    height: 560px;
+    opacity: 0.7;
+  }
+
+  .contato__inner {
+    position: relative;
+    padding-top: var(--section-pad);
+    padding-bottom: 48px;
+  }
+
+  .contato__title {
+    margin-top: 20px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(64px, 11vw, 168px);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .contato__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px 24px;
+    margin-top: clamp(56px, 7vw, 88px);
+    padding-top: 40px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .contato__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .contato__col--nav {
+    grid-column: span 3;
+  }
+
+  .contato__col--links {
+    grid-column: span 4;
+  }
+
+  .contato__cv {
+    grid-column: span 5;
+    gap: 14px;
+  }
+
+  .contato__col a:not(.btn) {
+    overflow-wrap: anywhere;
+    transition: color var(--dur-fast);
+  }
+
+  .contato__col a:not(.btn):hover {
+    color: var(--accent);
+  }
+
+  .contato__caption {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .contato__cv-title {
+    font-family: var(--font-display);
+    font-size: 30px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .contato__note {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .contato__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 72px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1023px) {
+    .contato__col--nav,
+    .contato__col--links {
+      grid-column: span 6;
+    }
+
+    .contato__cv {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contato__col--nav,
+    .contato__col--links {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

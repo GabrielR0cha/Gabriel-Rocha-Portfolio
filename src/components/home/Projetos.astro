@@ -1,0 +1,139 @@
+---
+import ProjectCard from '@/components/ProjectCard.astro';
+import { getProjetos } from '@/lib/content';
+import { url } from '@/lib/url';
+
+const todos = await getProjetos();
+const destaques = todos.filter((p) => p.data.featured).slice(0, 3);
+const outros = todos.filter((p) => !destaques.includes(p));
+---
+
+<section id="projetos" class="section projetos" data-scene="04" aria-labelledby="projetos-title">
+  <div class="container">
+    <div class="projetos__head">
+      <div class="projetos__titles">
+        <p class="section-label">03 / Projetos</p>
+        <h2 id="projetos-title" class="section-title">Projetos</h2>
+      </div>
+      <a class="text-link" href={url('projetos/')}>Todos os projetos →</a>
+    </div>
+
+    <div class="projetos__grid">
+      {destaques.map((p, i) => <ProjectCard projeto={p} number={i + 1} />)}
+    </div>
+
+    {
+      outros.length > 0 && (
+        <ul class="projetos__more" aria-label="Outros projetos">
+          {outros.map((p) => (
+            <li>
+              <a href={url(`projetos/${p.id}/`)}>
+                <span class="projetos__more-title">{p.data.title}</span>
+                <span class="projetos__more-meta mono">{p.data.stack[0]} →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .projetos__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .projetos__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .projetos__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .projetos__more {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .projetos__more li {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .projetos__more li + li {
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .projetos__more a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    height: 100%;
+    padding: 20px 16px;
+    transition: color var(--dur-fast);
+  }
+
+  .projetos__more li:first-child a {
+    padding-left: 0;
+  }
+
+  .projetos__more li:last-child a {
+    padding-right: 0;
+  }
+
+  .projetos__more a:hover {
+    color: var(--accent);
+  }
+
+  .projetos__more-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .projetos__more-meta {
+    flex: none;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1023px) {
+    .projetos__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .projetos__grid,
+    .projetos__more {
+      grid-template-columns: 1fr;
+    }
+
+    .projetos__more li + li {
+      border-left: 0;
+    }
+
+    .projetos__more a,
+    .projetos__more li:first-child a,
+    .projetos__more li:last-child a {
+      padding-inline: 0;
+    }
+  }
+</style>

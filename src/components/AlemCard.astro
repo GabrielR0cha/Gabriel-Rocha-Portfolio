@@ -1,0 +1,168 @@
+---
+/** Card de "Além do trabalho": variante grande verde (destaque) ou creme (recentes). */
+import { Image } from 'astro:assets';
+import ProjectArt from '@/components/ProjectArt.astro';
+import { isTodo, type Alem } from '@/lib/content';
+import { url } from '@/lib/url';
+
+interface Props {
+  item: Alem;
+  featured?: boolean;
+  /** Mostra a capa no pé do card (padrão: só no destaque). */
+  photo?: boolean;
+  headingLevel?: 2 | 3;
+}
+
+const { item, featured = false, photo = featured, headingLevel = 3 } = Astro.props;
+const { data } = item;
+const href = url(`alem/${item.id}/`);
+const year = data.date.getUTCFullYear();
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const cursor = data.type === 'artigo' ? 'ler' : 'ver';
+---
+
+<article class:list={['acard', { 'acard--featured': featured }]} data-cursor={cursor}>
+  <div class="acard__top">
+    <span class="acard__year">{year}</span>
+    {
+      featured && data.achievement && (
+        <span class:list={['acard__badge', 'mono', { todo: isTodo(data.achievement) }]}>{data.achievement}</span>
+      )
+    }
+  </div>
+
+  <Heading class="acard__title"><a class="stretched" href={href}>{data.title}</a></Heading>
+  <p class="acard__summary">{data.summary}</p>
+
+  <ul class="tag-list acard__tags">
+    {!featured && data.achievement && <li class:list={['tag', 'acard__achievement', { todo: isTodo(data.achievement) }]}>{data.achievement}</li>}
+    {data.tags.map((t) => <li class="tag">{t}</li>)}
+  </ul>
+
+  {
+    photo && (
+      <div class="acard__photo">
+        {data.cover ? (
+          <Image src={data.cover} alt={data.coverAlt} widths={[480, 720, 960]} sizes="(max-width: 760px) 100vw, 50vw" />
+        ) : (
+          <ProjectArt variant={data.art} />
+        )}
+      </div>
+    )
+  }
+</article>
+
+<style>
+  .acard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px;
+    border: 1px solid rgba(10, 10, 8, 0.08);
+    border-radius: var(--r-xl);
+    background: var(--card);
+    color: var(--ink);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .acard:hover {
+    transform: translateY(-4px);
+  }
+
+  .acard:focus-within {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+
+  .acard :focus-visible {
+    outline: none;
+  }
+
+  .acard__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .acard__year {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.9;
+  }
+
+  .acard__title {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 28px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+
+  .acard__summary {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  .acard__tags :global(.tag) {
+    background: var(--cream);
+  }
+
+  .acard__achievement {
+    background: var(--ink) !important;
+    color: var(--cream);
+  }
+
+  /* ---------- Destaque (card grande verde) ---------- */
+  .acard--featured {
+    gap: 16px;
+    border: 0;
+    background: var(--accent);
+  }
+
+  .acard--featured .acard__year {
+    font-size: clamp(72px, 8vw, 96px);
+  }
+
+  .acard--featured .acard__title {
+    margin-top: 0;
+    font-size: clamp(32px, 3.2vw, 40px);
+    line-height: 1;
+  }
+
+  .acard--featured .acard__summary {
+    font-size: 16px;
+    color: #1f2310;
+  }
+
+  .acard--featured .acard__tags :global(.tag) {
+    background: rgba(10, 10, 8, 0.1);
+  }
+
+  .acard__badge {
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .acard__photo {
+    position: relative;
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+    border-radius: 14px;
+    background: rgba(10, 10, 8, 0.12);
+  }
+
+  .acard__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

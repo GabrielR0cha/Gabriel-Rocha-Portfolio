@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import Detail from '@/layouts/Detail.astro';
+import { getProjetos, type Projeto } from '@/lib/content';
+import { url } from '@/lib/url';
+
+export async function getStaticPaths() {
+  const all = await getProjetos();
+  return all.map((projeto, i) => ({
+    params: { slug: projeto.id },
+    props: { projeto, index: i, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  projeto: Projeto;
+  index: number;
+  next: Projeto;
+}
+
+const { projeto, index, next } = Astro.props;
+const { data } = projeto;
+const { Content } = await render(projeto);
+
+const facts = [
+  ...(data.company ? [{ label: 'Empresa', value: data.company }] : []),
+  { label: 'Código', value: data.confidential ? 'Confidencial' : 'Aberto' },
+];
+const links = [
+  ...(data.repoUrl ? [{ label: 'Repositório', href: data.repoUrl }] : []),
+  ...(data.demoUrl ? [{ label: 'Demo', href: data.demoUrl }] : []),
+];
+---
+
+<Detail
+  title={data.title}
+  description={data.summary}
+  scene={index + 1}
+  kind="Projeto"
+  year={data.year}
+  cover={data.cover}
+  coverAlt={data.coverAlt}
+  art={data.art}
+  chipsLabel="Stack"
+  chips={data.stack}
+  facts={facts}
+  links={links}
+  gallery={data.gallery}
+  back={{ href: url('projetos/'), label: 'Todos os projetos' }}
+  next={next.id === projeto.id
+    ? undefined
+    : { href: url(`projetos/${next.id}/`), title: next.data.title, kind: `Projeto · ${next.data.year}`, cover: next.data.cover, art: next.data.art }}
+>
+  <Content />
+</Detail>

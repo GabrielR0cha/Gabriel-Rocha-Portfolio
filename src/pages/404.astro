@@ -1,0 +1,54 @@
+---
+import Base from '@/layouts/Base.astro';
+import Halftone from '@/components/Halftone.astro';
+import { url } from '@/lib/url';
+---
+
+<Base title="Cena cortada" description="Esta página não existe.">
+  <section class="container nf">
+    <Halftone class="nf__dots" round dot={14} fill={38} mask="radial-gradient(circle at 40% 40%, #000 20%, transparent 68%)" />
+    <p class="slate">Sc. 404 <span class="sep">/</span> Int. sala de edição <span class="sep">/</span> Corte</p>
+    <h1 class="nf__title">Cena <span class="accent">cortada</span></h1>
+    <p class="nf__text">Esta página ficou no chão da sala de edição. O resto do filme continua no ar.</p>
+    <a class="btn btn--accent" href={url('')}>Voltar ao início</a>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 28px;
+    min-height: 100svh;
+    padding-top: var(--header-h);
+    overflow: hidden;
+  }
+
+  .nf__dots {
+    position: absolute;
+    right: -160px;
+    top: 15%;
+    width: 560px;
+    height: 560px;
+    opacity: 0.6;
+  }
+
+  .nf__title {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(72px, 13vw, 200px);
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+
+  .nf__text {
+    position: relative;
+    max-width: 460px;
+    font-size: 18px;
+    color: var(--body);
+  }
+</style>
