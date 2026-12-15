@@ -64,10 +64,18 @@ const contato = home('#contato');
     inset: 0 0 auto;
     z-index: var(--z-header);
     color: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* O desfoque fica numa camada própria: backdrop-filter no próprio header
+     faria dele o "contêiner" do menu fixo, prendendo o menu na altura do header. */
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
     background: rgba(10, 10, 8, 0.78);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
   }
 
   .site-header__bar {

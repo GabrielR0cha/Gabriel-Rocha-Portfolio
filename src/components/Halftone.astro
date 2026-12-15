@@ -13,11 +13,13 @@ interface Props {
   round?: boolean;
 }
 
-const { class: className, color = 'var(--accent)', dot = 12, fill = 38, mask, round = false } = Astro.props;
+// `rest` traz o atributo de escopo do componente pai (data-astro-cid-*), sem o qual
+// os estilos de posição/tamanho que o pai aplica via `class` não chegam aqui.
+const { class: className, color = 'var(--accent)', dot = 12, fill = 38, mask, round = false, ...rest } = Astro.props;
 const style = `--ht-color:${color};--ht-dot:${dot}px;--ht-fill:${fill}%;${mask ? `--ht-mask:${mask};` : ''}`;
 ---
 
-<div aria-hidden="true" class:list={['halftone', className, { 'halftone--round': round }]} style={style}></div>
+<div aria-hidden="true" class:list={['halftone', className, { 'halftone--round': round }]} style={style} {...rest}></div>
 
 <style>
   .halftone {

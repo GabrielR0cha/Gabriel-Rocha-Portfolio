@@ -101,7 +101,7 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
       }
     </div>
 
-    <div class="detail__lead container">
+    <div class="detail__lead">
       <p>{p.description}</p>
     </div>
 
@@ -169,14 +169,15 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
     object-fit: cover;
   }
 
-  /* Véu escuro para o texto ler bem sobre qualquer foto. */
+  /* Véu escuro para o texto ler bem (contraste AA) sobre qualquer foto. */
   .detail__cover::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(10, 10, 8, 0.55) 0%, rgba(10, 10, 8, 0) 28%),
-      linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 8, 0.85) 30%, rgba(10, 10, 8, 0) 70%);
+      linear-gradient(180deg, rgba(10, 10, 8, 0.6) 0%, rgba(10, 10, 8, 0) 22%),
+      linear-gradient(90deg, rgba(10, 10, 8, 0.7) 0%, rgba(10, 10, 8, 0) 70%),
+      linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 8, 0.88) 38%, rgba(10, 10, 8, 0.2) 85%);
   }
 
   .detail__heading {
@@ -247,12 +248,15 @@ const og = p.cover ? await getImage({ src: p.cover, width: 1200, height: 630, fi
   }
 
   /* ---------- Texto ---------- */
+  /* Mesma coluna do corpo em Markdown (68ch na fonte do texto). */
   .detail__lead {
-    padding-top: 64px;
+    width: min(68ch, 100% - var(--gutter) * 2);
+    margin-inline: auto;
+    padding: 64px 0 0;
+    font-size: clamp(17px, 1.3vw, 19px);
   }
 
   .detail__lead p {
-    max-width: 30ch;
     font-family: var(--font-display);
     font-size: clamp(30px, 3.6vw, 52px);
     line-height: 1.05;

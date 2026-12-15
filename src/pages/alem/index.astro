@@ -93,11 +93,10 @@ const tipos = [...new Set(itens.map((i) => ALEM_TYPE_LABEL[i.data.type]))];
   }
 
   .mark {
-    padding: 0 0.12em;
+    display: inline-block;
+    padding: 0.02em 0.12em 0;
     border-radius: 0.08em;
     background: var(--accent);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
   }
 
   .list-page__grid {

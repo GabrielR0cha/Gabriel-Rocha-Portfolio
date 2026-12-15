@@ -145,12 +145,12 @@ const colagem = fotos.slice(0, SLOTS.length).map((f, i) => ({ ...f, slot: SLOTS[
     text-transform: uppercase;
   }
 
+  /* inline-block: o fundo verde fica do tamanho da palavra (o SplitText insere blocos dentro). */
   .alem__mark {
-    padding: 0 0.12em;
+    display: inline-block;
+    padding: 0.02em 0.12em 0;
     border-radius: 0.08em;
     background: var(--accent);
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
   }
 
   .alem__lead {
