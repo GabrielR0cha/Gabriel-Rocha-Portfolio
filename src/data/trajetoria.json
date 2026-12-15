@@ -1,0 +1,44 @@
+{
+  "rolos": [
+    {
+      "rec": "05.2026",
+      "empresa": "WHB Automotive",
+      "cargo": "Analista de sistema",
+      "descricao": "Engenharia de dados e IA aplicada: RAG, pipelines em Python, PHP e SQL, modelagem e integrações.",
+      "duracao": "Atual",
+      "atual": true
+    },
+    {
+      "rec": "01.2026",
+      "empresa": "Plansul",
+      "cargo": "Analista de sistemas",
+      "descricao": "Sistema de chamados do zero com NestJS e Kafka; manutenção de legados em C# e ASP.NET.",
+      "duracao": "5 meses",
+      "atual": false
+    },
+    {
+      "rec": "01.2025",
+      "empresa": "WHB Automotive",
+      "cargo": "Analista de sistema",
+      "descricao": "PHP, rotinas ADVPL para o Protheus, parametrização do ERP, suporte e integrações.",
+      "duracao": "1 ano",
+      "atual": false
+    },
+    {
+      "rec": "07.2024",
+      "empresa": "SannarTech",
+      "cargo": "Desenvolvedor",
+      "descricao": "Desenvolvimento em Delphi, suporte, backups e configuração de banco de dados.",
+      "duracao": "7 meses",
+      "atual": false
+    },
+    {
+      "rec": "02.2024",
+      "empresa": "SannarTech",
+      "cargo": "Estagiário de TI",
+      "descricao": "A primeira cena: onde a trajetória começou.",
+      "duracao": "6 meses",
+      "atual": false
+    }
+  ]
+}
