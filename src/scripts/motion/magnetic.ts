@@ -5,7 +5,7 @@
  */
 import { finePointer, gsap, reducedMotion, type MotionModule } from './env';
 
-const SELECTOR = '.btn, .btn-proposta, .gh__flip, .gh__follow, .menu-toggle, [data-magnetic]';
+const SELECTOR = '.btn, .gh__flip, .gh__follow, .menu-toggle, [data-magnetic]';
 const STRENGTH = 0.3;
 const MAX = 14;
 

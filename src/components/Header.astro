@@ -5,7 +5,6 @@ import { home, url } from '@/lib/url';
 // O header persiste entre páginas (transition:persist), então os links
 // apontam sempre para a Home com âncora — funcionam de qualquer página.
 const links = NAV.map((item) => ({ ...item, href: home(`#${item.id}`) }));
-const contato = home('#contato');
 ---
 
 <header class="site-header" data-header transition:persist="site-header">
@@ -23,8 +22,6 @@ const contato = home('#contato');
         {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
-
-    <a class="btn-proposta mono" href={contato}>Proposta (0)</a>
 
     <button
       class="menu-toggle"
@@ -55,7 +52,6 @@ const contato = home('#contato');
           ))
         }
       </ol>
-      <a class="btn-proposta btn-proposta--lg mono" href={contato} data-menu-link>Proposta (0)</a>
     </nav>
   </div>
 </header>
@@ -142,27 +138,6 @@ const contato = home('#contato');
   .nav-desktop a:hover,
   .menu-mobile a:hover {
     color: var(--accent);
-  }
-
-  .btn-proposta {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid var(--cream);
-    border-radius: var(--r-pill);
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    transition:
-      background var(--dur-fast),
-      color var(--dur-fast),
-      border-color var(--dur-fast);
-  }
-
-  .btn-proposta:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
   }
 
   /* Barra de progresso de leitura (movida por src/scripts/motion/hud.ts) */
@@ -292,16 +267,9 @@ const contato = home('#contato');
     color: var(--accent);
   }
 
-  .btn-proposta--lg {
-    align-self: flex-start;
-    min-height: 52px;
-    padding: 0 24px;
-  }
-
   /* ---------- Responsivo ---------- */
   @media (max-width: 1099px) {
-    .nav-desktop,
-    .site-header__bar > .btn-proposta {
+    .nav-desktop {
       display: none;
     }
 

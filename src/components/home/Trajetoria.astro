@@ -11,7 +11,6 @@ const rolos = await getTrajetoria();
         <p class="section-label">02 / Trajetória</p>
         <h2 id="trajetoria-title" class="section-title">Trajetória</h2>
       </div>
-      <p class="trajetoria__count mono">Som desligado · {rolos.length} {rolos.length === 1 ? 'rolo' : 'rolos'}</p>
     </div>
 
     <ol class="reels">
@@ -47,12 +46,6 @@ const rolos = await getTrajetoria();
     display: flex;
     flex-direction: column;
     gap: 16px;
-  }
-
-  .trajetoria__count {
-    font-size: 13px;
-    letter-spacing: 0.04em;
-    color: var(--muted);
   }
 
   .reels {
