@@ -94,6 +94,17 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     object-position: top left;
   }
 
+  /* Zoom leve na imagem (ou na arte) no hover. */
+  .pcard__media > :global(img),
+  .pcard__media > :global(.art) {
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .pcard:hover .pcard__media > :global(img),
+  .pcard:hover .pcard__media > :global(.art) {
+    transform: scale(1.05);
+  }
+
   .pcard__num {
     position: absolute;
     left: 16px;

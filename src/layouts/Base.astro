@@ -61,6 +61,11 @@ const ogImage = new URL(/^https?:/.test(image) || image.startsWith('/') ? image 
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- Esconde o que o hero anima antes da 1ª pintura (sem "pisca"); ver motion.css. -->
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('js-motion');
+    </script>
+
     <ClientRouter />
   </head>
   <body>

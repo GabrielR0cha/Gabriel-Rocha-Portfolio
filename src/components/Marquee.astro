@@ -73,6 +73,11 @@ const { label, items } = Astro.props;
     background: var(--accent);
   }
 
+  /* Com JS a velocidade segue a rolagem (src/scripts/motion/sections.ts). */
+  .marquee__track:global(.is-js) {
+    animation: none;
+  }
+
   @keyframes marquee {
     to {
       transform: translateX(-50%);

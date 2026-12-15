@@ -9,6 +9,22 @@
   }
 }
 
+/* ---------- Entrada do hero (src/scripts/motion/sections.ts) ---------- */
+/* Escondido até o JS animar; se o JS falhar, aparece sozinho em 2,5s. */
+.js-motion .hero__title,
+.js-motion .hero__lead,
+.js-motion .hero__ctas,
+.js-motion .hero__stack {
+  visibility: hidden;
+  animation: reveal-failsafe 0s linear 2.5s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+
 /* ---------- Cortina entre páginas ---------- */
 .curtain {
   position: fixed;

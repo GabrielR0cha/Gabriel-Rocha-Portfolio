@@ -9,11 +9,12 @@ import { hud } from './hud';
 import { magnetic } from './magnetic';
 import { pageTransitions } from './page-transitions';
 import { smooth } from './smooth';
+import { sections } from './sections';
 import { titles } from './titles';
 import { ScrollTrigger, type MotionModule } from './env';
 
 const once: MotionModule[] = [pageTransitions, cursor, magnetic];
-const perPage: MotionModule[] = [smooth, hud, titles];
+const perPage: MotionModule[] = [smooth, hud, titles, sections];
 
 let booted = false;
 
