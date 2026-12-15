@@ -1,0 +1,74 @@
+---
+/** Rodapé das páginas internas (a Home usa o da seção Contato). */
+import { SITE } from '@/lib/site';
+import { home } from '@/lib/url';
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <a class="site-footer__cta" href={home('#contato')}>
+      Bora trabalhar <span class="accent">juntos</span> →
+    </a>
+    <ul class="site-footer__links">
+      <li><a href={`mailto:${SITE.email}`}>E-mail</a></li>
+      <li><a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href={SITE.github} target="_blank" rel="noopener">GitHub ↗</a></li>
+      <li><a href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp ↗</a></li>
+    </ul>
+    <div class="site-footer__legal mono">
+      <span>© 2026 {SITE.fullName}</span>
+      <span>Nenhum dado foi maltratado na produção deste site</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: 32px;
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+
+  .site-footer__cta {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    transition: opacity var(--dur-fast);
+  }
+
+  .site-footer__cta:hover {
+    opacity: 0.85;
+  }
+
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer__links a {
+    transition: color var(--dur-fast);
+  }
+
+  .site-footer__links a:hover {
+    color: var(--accent);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
