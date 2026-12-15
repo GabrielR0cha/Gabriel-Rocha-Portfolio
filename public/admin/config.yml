@@ -1,0 +1,212 @@
+# Painel do portfólio (Sveltia CMS) — https://sveltiacms.app/docs
+# Mantenha os campos em sincronia com src/content.config.ts.
+#
+# Cada "Salvar" vira um commit na branch abaixo; o GitHub Actions reconstrói o site.
+# Login: token pessoal do GitHub (fine-grained), só deste repositório, Contents: leitura e escrita.
+# Veja o README.md na raiz do repositório.
+
+backend:
+  name: github
+  repo: GabrielR0cha/Gabriel-Rocha-Portfolio
+  branch: main
+  commit_messages:
+    create: 'conteúdo: cria {{collection}} "{{slug}}"'
+    update: 'conteúdo: atualiza {{collection}} "{{slug}}"'
+    delete: 'conteúdo: remove {{collection}} "{{slug}}"'
+    uploadMedia: 'conteúdo: envia "{{path}}"'
+    deleteMedia: 'conteúdo: remove "{{path}}"'
+
+site_url: https://gabrielr0cha.github.io/Gabriel-Rocha-Portfolio
+display_url: https://gabrielr0cha.github.io/Gabriel-Rocha-Portfolio
+
+# Imagens ficam em src/assets/uploads para o Astro otimizar (WebP/AVIF responsivo).
+# Cada coleção grava o caminho relativo ao arquivo .md (../../assets/uploads/foto.jpg).
+media_folder: src/assets/uploads
+public_folder: /src/assets/uploads
+
+media_libraries:
+  default:
+    config:
+      max_file_size: 8000000
+      slugify_filename: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------------------------------------------------------- Projetos
+  - name: projetos
+    label: Projetos
+    label_singular: Projeto
+    description: Cards da Home (até 3 em destaque), lista em /projetos e página de detalhe.
+    folder: src/content/projetos
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    media_folder: ../../assets/uploads
+    public_folder: ../../assets/uploads
+    preview_path: projetos/{{slug}}/
+    summary: "{{title}} · {{year}}{{featured | ternary(' · ★ destaque', '')}}{{draft | ternary(' · rascunho', '')}}"
+    sortable_fields: [order, title, year]
+    fields:
+      - { name: title, label: Título, widget: string }
+      - name: summary
+        label: Resumo
+        widget: text
+        hint: 1–2 frases. Aparece no card e em destaque no topo da página.
+      - { name: year, label: Ano, widget: number, value_type: int, min: 2000, max: 2100 }
+      - { name: company, label: Empresa, widget: string, required: false, hint: 'Ex.: WHB Automotive' }
+      - name: stack
+        label: Stack
+        widget: list
+        hint: Uma tecnologia por item.
+        default: []
+      - name: cover
+        label: Capa
+        widget: image
+        required: false
+        hint: Imagem do card e do topo da página. Sem capa, usa a arte halftone abaixo.
+      - name: coverAlt
+        label: Descrição da capa (acessibilidade)
+        widget: string
+        required: false
+        hint: O que aparece na imagem, para quem usa leitor de tela.
+      - name: art
+        label: Arte (quando não há capa)
+        widget: select
+        default: circulo
+        options:
+          - { label: Círculo, value: circulo }
+          - { label: Barras, value: barras }
+          - { label: Coluna, value: coluna }
+      - name: gallery
+        label: Galeria
+        widget: list
+        required: false
+        summary: '{{fields.alt}}'
+        fields:
+          - { name: src, label: Imagem, widget: image }
+          - { name: alt, label: Descrição (acessibilidade), widget: string, required: false }
+      - { name: repoUrl, label: Link do repositório, widget: string, type: url, required: false }
+      - { name: demoUrl, label: Link da demo, widget: string, type: url, required: false }
+      - { name: confidential, label: Código confidencial, widget: boolean, default: false }
+      - name: featured
+        label: Destaque na Home
+        widget: boolean
+        default: false
+        hint: A Home mostra até 3 destaques, pela ordem.
+      - { name: order, label: Ordem, widget: number, value_type: int, default: 100, hint: Menor aparece primeiro. }
+      - { name: draft, label: Rascunho (não publica), widget: boolean, default: false }
+      - { name: body, label: Texto da página, widget: markdown, required: false }
+
+  # ---------------------------------------------------------------- Além do trabalho
+  - name: alem
+    label: Além do trabalho
+    label_singular: Item
+    description: Eventos, artigos, competições, hackathons e palestras.
+    folder: src/content/alem
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{title}}'
+    media_folder: ../../assets/uploads
+    public_folder: ../../assets/uploads
+    preview_path: alem/{{slug}}/
+    summary: "{{title}} · {{date | date('YYYY')}}{{featured | ternary(' · ★ destaque', '')}}{{draft | ternary(' · rascunho', '')}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Título, widget: string }
+      - name: type
+        label: Tipo
+        widget: select
+        default: evento
+        options:
+          - { label: Evento, value: evento }
+          - { label: Artigo, value: artigo }
+          - { label: Competição, value: competicao }
+          - { label: Hackathon, value: hackathon }
+          - { label: Palestra, value: palestra }
+          - { label: Outro, value: outro }
+      - name: date
+        label: Data
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+      - name: achievement
+        label: Conquista
+        widget: string
+        required: false
+        hint: 'Selo do card. Ex.: "1º lugar", "Participação".'
+      - name: summary
+        label: Resumo
+        widget: text
+        hint: 1–2 frases. Aparece no card e em destaque no topo da página.
+      - { name: tags, label: Tags, widget: list, default: [] }
+      - name: cover
+        label: Capa
+        widget: image
+        required: false
+        hint: Foto do card e do topo da página.
+      - name: coverAlt
+        label: Descrição da capa (acessibilidade)
+        widget: string
+        required: false
+      - name: art
+        label: Arte (quando não há capa)
+        widget: select
+        default: circulo
+        options:
+          - { label: Círculo, value: circulo }
+          - { label: Barras, value: barras }
+          - { label: Coluna, value: coluna }
+      - name: gallery
+        label: Galeria
+        widget: list
+        required: false
+        hint: As fotos mais recentes também alimentam a colagem da Home.
+        summary: '{{fields.alt}}'
+        fields:
+          - { name: src, label: Imagem, widget: image }
+          - { name: alt, label: Descrição (acessibilidade), widget: string, required: false }
+      - name: link
+        label: Link externo
+        widget: string
+        type: url
+        required: false
+        hint: 'Ex.: o artigo publicado.'
+      - name: featured
+        label: Destaque (card grande verde na Home)
+        widget: boolean
+        default: false
+      - { name: draft, label: Rascunho (não publica), widget: boolean, default: false }
+      - { name: body, label: Texto da página, widget: markdown, required: false }
+
+  # ---------------------------------------------------------------- Trajetória
+  - name: trajetoria
+    label: Trajetória
+    description: Os rolos da seção 02 / Trajetória. A ordem na Home é pelo REC, do mais recente ao mais antigo.
+    files:
+      - name: trajetoria
+        label: Trajetória
+        file: src/data/trajetoria.json
+        format: json
+        fields:
+          - name: rolos
+            label: Rolos
+            label_singular: Rolo
+            widget: list
+            summary: '{{fields.rec}} · {{fields.empresa}} — {{fields.cargo}}'
+            fields:
+              - name: rec
+                label: REC (mês.ano)
+                widget: string
+                pattern: ['^\d{2}\.\d{4}$', 'Use o formato MM.AAAA, ex.: 05.2026']
+              - { name: empresa, label: Empresa, widget: string }
+              - { name: cargo, label: Cargo, widget: string }
+              - { name: descricao, label: Descrição, widget: text }
+              - { name: duracao, label: Duração, widget: string, hint: 'Ex.: "1 ano", "Atual"' }
+              - { name: atual, label: Emprego atual, widget: boolean, default: false }
