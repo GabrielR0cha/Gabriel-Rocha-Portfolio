@@ -2,7 +2,6 @@
 title: Summit Hackathon Tuiuti
 type: hackathon
 date: 2025-10-15
-achievement: Participação
 summary: Hackathon da Universidade Tuiuti do Paraná.
 tags:
   - Hackathon

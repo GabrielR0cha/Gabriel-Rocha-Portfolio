@@ -2,7 +2,6 @@
 title: Campeonato de programação UTFPR
 type: competicao
 date: 2026-12-12
-achievement: Participação
 summary: Algoritmos contra o relógio.
 tags:
   - Algoritmos
