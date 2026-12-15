@@ -1,0 +1,111 @@
+---
+import GithubCard from '@/components/GithubCard.astro';
+
+const formacao = [
+  { inst: 'Universidade Tuiuti do Paraná', curso: 'Ciência da Computação · 2023–2027' },
+  { inst: 'Sesi Paraná', curso: 'Ensino médio · 2019–2021' },
+];
+---
+
+<section id="iniciacao" class="section iniciacao" data-scene="02" aria-labelledby="iniciacao-title">
+  <div class="container iniciacao__grid">
+    <div class="iniciacao__text">
+      <p class="section-label">01 / Iniciação</p>
+      <h2 id="iniciacao-title" class="iniciacao__title">Quem é esta lenda?</h2>
+      <p class="iniciacao__lead">
+        Data &amp; AI Engineer na WHB Automotive e estudante de Ciência da Computação. Acredito que não existe problema sem solução,
+        só solução que ainda não foi escrita.
+      </p>
+      <dl class="formacao">
+        {
+          formacao.map((f) => (
+            <div class="formacao__row">
+              <dt>{f.inst}</dt>
+              <dd>{f.curso}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="iniciacao__card">
+      <GithubCard />
+    </div>
+  </div>
+</section>
+
+<style>
+  .iniciacao__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: 48px 24px;
+  }
+
+  .iniciacao__text {
+    grid-column: span 5;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .iniciacao__card {
+    grid-column: span 7;
+    display: flex;
+    justify-content: center;
+  }
+
+  .iniciacao__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 6.5vw, 96px);
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .iniciacao__lead {
+    max-width: 460px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--body);
+  }
+
+  .formacao {
+    margin: 8px 0 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .formacao__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .formacao dt {
+    font-weight: 600;
+  }
+
+  .formacao dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  @media (max-width: 1023px) {
+    .iniciacao__text,
+    .iniciacao__card {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .formacao dd {
+      text-align: left;
+    }
+  }
+</style>
