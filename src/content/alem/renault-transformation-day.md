@@ -3,7 +3,7 @@ title: Renault Transformation Day
 type: evento
 date: 2026-10-23
 achievement: 1º lugar · Desafio IS/IT
-summary: Liderei a equipe da Universidade Tuiuti do Paraná no desafio da Renault Geely do Brasil.
+summary: 🏆 Campeão do Desafio IS/IT  Renault Transformation Day 2026
 tags:
   - Liderança
   - Trabalho em equipe
